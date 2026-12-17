@@ -1,20 +1,62 @@
 {
   "aggiornato": "2026-12-17",
   "comuni": [
-    { "nome": "Cavallino-Treporti", "provincia": "VE", "albo": null, "piattaforma": null,
-      "robots": "da verificare", "note": "sito del Comune non raggiungibile il 17/12/2026" },
-    { "nome": "Jesolo", "provincia": "VE", "albo": "https://egovjesolo.jentecloud.net/jalbopretorio", "piattaforma": "JEnte cloud",
+    {
+      "nome": "Cavallino-Treporti",
+      "provincia": "VE",
+      "albo": null,
+      "piattaforma": null,
+      "robots": "da verificare",
+      "note": "sito del Comune non raggiungibile il 17/12/2026"
+    },
+    {
+      "nome": "Jesolo",
+      "provincia": "VE",
+      "albo": "https://egovjesolo.jentecloud.net/jalbopretorio",
+      "piattaforma": "JEnte cloud",
       "robots": "consentito agli script generici (bloccati solo alcuni bot IA); content-signal: ai-train=no, use=reference",
-      "note": "ricerca per oggetto e date" },
-    { "nome": "Treviso", "provincia": "TV", "albo": "https://servizitreviso.jentecloud.net/jalbopretorio01/AlboPretorio", "piattaforma": "JEnte cloud",
-      "robots": "Disallow: / (vietato a tutti i programmi automatici)", "note": "" },
-    { "nome": "Padova", "provincia": "PD", "albo": "https://albopretorio.comune.padova.it/", "piattaforma": "albo proprio",
-      "robots": "Disallow: / (vietato a tutti i programmi automatici)", "note": "ricerca per oggetto, esportazione risultati" }
+      "note": "ricerca per oggetto e date"
+    },
+    {
+      "nome": "Treviso",
+      "provincia": "TV",
+      "albo": "https://servizitreviso.jentecloud.net/jalbopretorio01/AlboPretorio",
+      "piattaforma": "JEnte cloud",
+      "robots": "Disallow: / (vietato a tutti i programmi automatici)",
+      "note": ""
+    },
+    {
+      "nome": "Padova",
+      "provincia": "PD",
+      "albo": "https://albopretorio.comune.padova.it/",
+      "piattaforma": "albo proprio",
+      "robots": "Disallow: / (vietato a tutti i programmi automatici)",
+      "note": "ricerca per oggetto, esportazione risultati"
+    }
   ],
   "fonti_regionali": [
-    { "nome": "BUR Veneto", "url": "https://bur.regione.veneto.it/", "robots": "nessun robots.txt",
-      "note": "L.R. 10/2001 art. 3: la Regione pubblica l'elenco dei posteggi liberi comunicati dai Comuni" },
-    { "nome": "Bandi, Avvisi e Concorsi Regione Veneto", "url": "https://bandi.regione.veneto.it/", "robots": "nessun divieto, sitemap disponibile",
-      "note": "ha ospitato la pubblicazione dei posteggi liberi (es. avviso n. 726 del 2016)" }
-  ]
+    {
+      "nome": "BUR Veneto - Elenco posteggi liberi",
+      "url": "https://bur.regione.veneto.it/",
+      "robots": "nessun robots.txt",
+      "stato": "previsto da L.R. 10/2001 art. 3, ma ultimi elenchi trovati del 2016: non affidabile oggi"
+    },
+    {
+      "nome": "Calendario regionale dei mercati 2026 (Regione Veneto)",
+      "url": "https://www.regione.veneto.it/web/attivita-produttive/al-dettaglio-su-aree-pubbliche",
+      "stato": "PDF con tutti i mercati del Veneto, giorni, orari e posteggi per settore: fonte per l'elenco mercati"
+    },
+    {
+      "nome": "Bandi, Avvisi e Concorsi Regione Veneto",
+      "url": "https://bandi.regione.veneto.it/",
+      "robots": "nessun divieto, sitemap disponibile",
+      "stato": "usato nel 2016 per i posteggi liberi, nessuna pubblicazione recente trovata"
+    },
+    {
+      "nome": "BUR Friuli Venezia Giulia",
+      "url": "https://bur.regione.fvg.it/",
+      "stato": "nessuna pubblicazione di bandi posteggi trovata: in FVG pubblicano i Comuni"
+    }
+  ],
+  "regole_2026": "DM MIMIT 5/6/2026: il bando va pubblicato sul sito del Comune. AGCM (dic 2026) chiede di aggiungere BUR e quotidiani locali, non ancora obbligatorio."
 }
