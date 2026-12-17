@@ -1,1 +1,42 @@
-# mercatopedia
+# Mercatopedia
+
+Bandi per posteggi in mercati e fiere, raccolti dagli albi pretori dei Comuni italiani e scritti in modo chiaro, per gli ambulanti.
+
+Si parte dal **Veneto**.
+
+> Nome provvisorio. Fa sempre fede il bando ufficiale pubblicato dal Comune.
+
+## Come funziona
+
+1. Due volte a settimana (martedì e venerdì mattina) uno script su GitHub Actions legge gli albi pretori dei Comuni.
+2. Le parole chiave scartano gli atti che non riguardano il commercio su aree pubbliche.
+3. I PDF rimasti vengono letti con Gemini, che estrae Comune, mercato o fiera, giorno, posti, settore e scadenza.
+4. I bandi vengono salvati nella cartella `dati/` e pubblicati nel canale Telegram della provincia.
+5. Il sito, servito da GitHub Pages, legge i dati e li mostra.
+
+Nessun dato personale degli utenti viene raccolto: i bandi salvati restano nel browser e gli avvisi passano da canali Telegram.
+
+## Struttura
+
+```
+dati/
+  canali_telegram.json   canali privati per provincia (link d'invito)
+  comuni_pilota.json     Comuni da cui partire
+scraper/                 script di raccolta (da scrivere)
+sito/                    pagine del sito (da scrivere)
+```
+
+## Segreti (Settings → Secrets and variables → Actions)
+
+| Nome | Cosa contiene |
+|---|---|
+| `GEMINI_API_KEY` | chiave di Google AI Studio |
+| `TELEGRAM_BOT_TOKEN` | token del bot fornito da BotFather |
+
+Le chiavi non vanno mai scritte nel codice: il repository è pubblico.
+
+## Da fare prima del lancio
+
+- [ ] Aggiungere il link al sito nella descrizione di ogni canale Telegram
+- [ ] Pagina privacy
+- [ ] Pagina "Come funziona" e fonti dei dati

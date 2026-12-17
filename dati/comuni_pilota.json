@@ -1,0 +1,8 @@
+{
+  "comuni": [
+    { "nome": "Cavallino-Treporti", "provincia": "VE", "albo": null, "piattaforma": null },
+    { "nome": "Jesolo",             "provincia": "VE", "albo": null, "piattaforma": null },
+    { "nome": "Treviso",            "provincia": "TV", "albo": null, "piattaforma": null },
+    { "nome": "Padova",             "provincia": "PD", "albo": null, "piattaforma": null }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "regione": "Veneto",
+  "canali": [
+    { "provincia": "Belluno", "sigla": "BL", "invito": "https://t.me/+wX_vCfm-CVUwZmQ0", "chat_id": null },
+    { "provincia": "Padova",  "sigla": "PD", "invito": "https://t.me/+C2oJprtipDdiNWY0", "chat_id": null },
+    { "provincia": "Rovigo",  "sigla": "RO", "invito": "https://t.me/+noO4QdUYNbQ0MzU8", "chat_id": null },
+    { "provincia": "Treviso", "sigla": "TV", "invito": "https://t.me/+YH6-U3ZOIAM5Mzhk", "chat_id": null },
+    { "provincia": "Venezia", "sigla": "VE", "invito": "https://t.me/+y2RtrUpKuW8zYjI0", "chat_id": null },
+    { "provincia": "Verona",  "sigla": "VR", "invito": "https://t.me/+7lBW2wuf_N05ODhk", "chat_id": null },
+    { "provincia": "Vicenza", "sigla": "VI", "invito": "https://t.me/+IlrcgYfNSnNlMjc8", "chat_id": null }
+  ]
+}
