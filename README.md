@@ -40,3 +40,18 @@ Le chiavi non vanno mai scritte nel codice: il repository è pubblico.
 - [ ] Aggiungere il link al sito nella descrizione di ogni canale Telegram
 - [ ] Pagina privacy
 - [ ] Pagina "Come funziona" e fonti dei dati
+
+
+## Dove gira il controllo dei bandi (decisione del 18/12/2026)
+
+Molti siti comunali (circa 50 Comuni su 75 in provincia di Treviso) non rispondono
+alle connessioni dai server di GitHub, probabilmente perché accettano solo
+connessioni dall'Italia. Per questo il controllo dei bandi gira **sul PC di Manuel**
+(fisso, connessione italiana):
+
+- martedì e venerdì alle **6:30**, avviato dall'Utilità di pianificazione di Windows;
+- il PC resta in **sospensione** e Windows lo sveglia da solo (nessun promemoria);
+- se un controllo salta, viene recuperato alla prima accensione successiva;
+- più avanti: chiedere un finanziamento o ospitalità su un server alle associazioni di categoria.
+
+GitHub resta il posto dove stanno il codice, i dati e il sito pubblico.
