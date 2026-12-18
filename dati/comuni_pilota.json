@@ -56,6 +56,11 @@
       "nome": "BUR Friuli Venezia Giulia",
       "url": "https://bur.regione.fvg.it/",
       "stato": "nessuna pubblicazione di bandi posteggi trovata: in FVG pubblicano i Comuni"
+    },
+    {
+      "nome": "Rete degli URP del Veneto",
+      "url": "https://www.regione.veneto.it/web/rete-degli-urp-del-veneto/enti-venezia",
+      "stato": "elenco ufficiale di PEC ed email di tutti i Comuni, una pagina per provincia (enti-padova, enti-treviso, ...)"
     }
   ],
   "regole_2026": "DM MIMIT 5/6/2026: il bando va pubblicato sul sito del Comune. AGCM (dic 2026) chiede di aggiungere BUR e quotidiani locali, non ancora obbligatorio."
