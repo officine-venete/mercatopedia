@@ -1,0 +1,37 @@
+name: Verifica albi provincia
+
+on:
+  workflow_dispatch:
+    inputs:
+      provincia:
+        description: "Sigla provincia (TV, PD, VI, VR, BL, RO)"
+        required: true
+  push:
+    paths:
+      - "strumenti/provincia_da_verificare.txt"
+
+permissions:
+  contents: write
+
+jobs:
+  verifica:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests beautifulsoup4
+      - name: Verifica
+        run: |
+          PROV="${{ github.event.inputs.provincia }}"
+          if [ -z "$PROV" ]; then PROV=$(tr -d '[:space:]' < strumenti/provincia_da_verificare.txt); fi
+          python strumenti/verifica_albi.py "$PROV"
+      - name: Salva risultati
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898341+github-actions[bot]@users.noreply.github.com"
+          git add dati/verifica_*.csv
+          git commit -m "Verifica albi: risultati automatici" || echo "nessuna modifica"
+          git push
