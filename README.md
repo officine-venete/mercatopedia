@@ -55,3 +55,9 @@ connessioni dall'Italia. Per questo il controllo dei bandi gira **sul PC di Manu
 - più avanti: chiedere un finanziamento o ospitalità su un server alle associazioni di categoria.
 
 GitHub resta il posto dove stanno il codice, i dati e il sito pubblico.
+
+## Prossimi passi (aggiornato 18/12/2026)
+
+1. Verifica albi e richieste di permesso per le province rimaste: Padova, Vicenza, Verona, Belluno, Rovigo
+   (stesso metodo di Treviso: controllo dal PC di Manuel, mail solo ai Comuni che bloccano, documento d'identità solo a chi lo chiede).
+2. Dopo i mercati: cercare un calendario delle fiere del Veneto e aggiungere i Comuni che hanno solo fiere (non presenti nel calendario mercati).
