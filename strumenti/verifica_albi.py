@@ -35,7 +35,7 @@ def robots(url):
     rp = urllib.robotparser.RobotFileParser()
     testo = ""
     try:
-        r = S.get(base + "/robots.txt", timeout=20)
+        r = S.get(base + "/robots.txt", timeout=12)
         time.sleep(PAUSA)
         if r.status_code == 200 and "html" not in r.headers.get("content-type", ""):
             testo = r.text
@@ -48,7 +48,7 @@ def robots(url):
             testo = f"(nessun robots.txt, HTTP {r.status_code})"
     except Exception as e:  # sito irraggiungibile
         rp = None
-        testo = f"ERRORE {type(e).__name__}"
+        testo = f"ERRORE {type(e).__name__}: {str(e)[:150]}"
     _robots[base] = (rp, testo)
     return _robots[base]
 
@@ -64,7 +64,7 @@ def get(url):
     if consentito(url) is not True:
         return None
     try:
-        r = S.get(url, timeout=25, allow_redirects=True)
+        r = S.get(url, timeout=15, allow_redirects=True)
         time.sleep(PAUSA)
         if r.status_code == 200:
             return r
@@ -100,13 +100,49 @@ def piattaforma(url):
 
 
 def trova_albo(home, html):
+    """Cerca il link all'albo: prima quelli con "albo" nell'indirizzo, poi nel testo."""
     soup = BeautifulSoup(html, "html.parser")
-    migliori = []
+    nel_link, nel_testo = [], []
+    for a in soup.find_all("a", href=True):
+        h = a["href"].lower()
+        if h.startswith(("mailto:", "tel:", "#", "javascript")):
+            continue
+        t = a.get_text(" ", strip=True).lower()
+        if "albo" in h and ("pretorio" in h or "online" in h or "on-line" in h or "albo" in h.split("/")[-1]):
+            nel_link.append(urljoin(home, a["href"]))
+        elif "albo" in t and ("pretorio" in t or "on line" in t or "online" in t):
+            nel_testo.append(urljoin(home, a["href"]))
+    tutti = nel_link + nel_testo
+    return tutti[0] if tutti else ""
+
+
+PERCORSI = ["/albo-pretorio", "/albo-pretorio-online", "/amministrazione/albo-pretorio",
+            "/it/albo-pretorio", "/albo_pretorio", "/albo-online", "/pagina/albo-pretorio"]
+
+
+def trova_albo_profondo(home, html):
+    """Se l'home non ha il link, prova pagine interne e percorsi tipici."""
+    soup = BeautifulSoup(html, "html.parser")
+    interne = []
     for a in soup.find_all("a", href=True):
         t = (a.get_text(" ", strip=True) + " " + a["href"]).lower()
-        if "albo" in t and "pretorio" in t or "albo on" in t or "albo-on" in t or "alboonline" in t:
-            migliori.append(urljoin(home, a["href"]))
-    return migliori[0] if migliori else ""
+        if any(k in t for k in ("amministrazione", "trasparen", "servizi online", "documenti")):
+            u = urljoin(home, a["href"])
+            if urlparse(u).netloc == urlparse(home).netloc and u not in interne:
+                interne.append(u)
+    for u in interne[:4]:
+        r = get(u)
+        if r is not None:
+            a = trova_albo(r.url, r.text)
+            if a:
+                return a
+    base = f"{urlparse(home).scheme}://{urlparse(home).netloc}"
+    for pth in PERCORSI:
+        r = get(base + pth)
+        if r is not None and "albo" in r.text.lower():
+            a = trova_albo(r.url, r.text)
+            return a or r.url
+    return ""
 
 
 def email_urp(sig):
@@ -116,6 +152,7 @@ def email_urp(sig):
     r = get(url)
     out = {}
     if not r:
+        print("URP non letto:", robots(url)[1][:200], flush=True)
         return out
     testo = BeautifulSoup(r.text, "html.parser").get_text("\n")
     blocchi = re.split(r"\n\s*-\s*(?=[A-ZÀ-Ù'\s]{3,}\n)", testo)
@@ -136,8 +173,17 @@ def main():
     righe = [r for r in csv.DictReader(open("dati/comuni_da_verificare.csv", encoding="utf-8"))
              if r["provincia"] == prov]
     mail = email_urp(sig)
-    out = []
-    for r in righe:
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        out = list(ex.map(lambda r: controlla(r, sig, mail), righe))
+    with open(f"dati/verifica_{sig}.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
+        w.writeheader()
+        w.writerows(out)
+
+
+def controlla(r, sig, mail):
+    if True:
         nome = r["comune"]
         home = ""
         html = ""
@@ -147,12 +193,16 @@ def main():
             if "@" in indirizzo:
                 dom = indirizzo.strip().split("@")[1]
                 extra += [f"https://www.{dom}", f"https://{dom}"]
+        err = []
         for c in candidati_sito(nome, sig) + extra:
             resp = get(c)
             if resp is not None:
                 home, html = resp.url, resp.text
                 break
+            err.append(f"{urlparse(c).netloc}: {robots(c)[1][:60]}")
         albo = trova_albo(home, html) if html else ""
+        if html and not albo:
+            albo = trova_albo_profondo(home, html)
         # segue un eventuale passaggio intermedio verso la piattaforma esterna
         if albo and piattaforma(albo) in ("da identificare", "Albo (sito comune)"):
             resp = get(albo)
@@ -169,15 +219,12 @@ def main():
             lettura = {True: "consentita", False: "vietata da robots.txt", None: "sito non raggiungibile"}[ok]
         else:
             lettura, testo = "albo non trovato", ""
-        out.append({"comune": nome, "n_mercati": r["n_mercati"], "sito": home, "albo": albo,
+        riga = ({"comune": nome, "n_mercati": r["n_mercati"], "sito": home, "albo": albo,
                     "piattaforma": piattaforma(albo) if albo else "", "lettura_automatica": lettura,
                     "robots_estratto": " | ".join(testo.splitlines()[:12])[:400],
-                    "email": m, "pec": p})
+                    "email": m, "pec": p, "siti_provati_errori": "; ".join(err)[:300]})
         print(nome, "|", home, "|", albo, "|", lettura, flush=True)
-    with open(f"dati/verifica_{sig}.csv", "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
-        w.writeheader()
-        w.writerows(out)
+        return riga
 
 
 if __name__ == "__main__":
