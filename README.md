@@ -56,6 +56,17 @@ connessioni dall'Italia. Per questo il controllo dei bandi gira **sul PC di Manu
 
 GitHub resta il posto dove stanno il codice, i dati e il sito pubblico.
 
+## Avvisi mercati (decisione del 21/12/2026)
+
+Il lettore trova anche atti che non sono bandi ma servono agli ambulanti:
+mercati spostati, sospesi, anticipati o straordinari. Il Comune di solito
+avvisa solo chi ha un posteggio fisso, quindi gli spuntisti spesso non lo sanno.
+
+- Per ora **si salvano e basta**: Gemini classifica ogni atto in
+  `bando`, `avviso` o `scarta`, e gli avvisi restano nei dati senza essere pubblicati.
+- In seguito potranno andare nei canali Telegram (e sul sito), con una nota chiara:
+  "copriamo solo i Comuni che leggiamo: se non c'è l'avviso non vuol dire che il mercato si fa".
+
 ## Prossimi passi (aggiornato 18/12/2026)
 
 1. Verifica albi e richieste di permesso per le province rimaste: Padova, Vicenza, Verona, Belluno, Rovigo
