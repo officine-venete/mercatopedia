@@ -38,83 +38,82 @@ Belluno,Val di Zoldo,1,,,,,,da verificare
 Belluno,Valle di Cadore,1,,,,,,da verificare
 Belluno,Vigo di Cadore,1,,,,,,da verificare
 Belluno,Voltago Agordino,1,,,,,,da verificare
-Padova,Abano Terme,3,,,,,,da verificare
-Padova,Agna,1,,,,,,da verificare
-Padova,Albignasego,1,,,,,,da verificare
-Padova,Anguillara Veneta,1,,,,,,da verificare
-Padova,Baone,1,,,,,,da verificare
-Padova,Battaglia Terme,2,,,,,,da verificare
-Padova,Borgo Veneto,3,,,,,,da verificare
-Padova,Borgoricco,4,,,,,,da verificare
-Padova,Bovolenta,1,,,,,,da verificare
-Padova,Brugine,1,,,,,,da verificare
-Padova,Cadoneghe,1,,,,,,da verificare
-Padova,Campo San Martino,3,,,,,,da verificare
-Padova,Campodarsego,2,,,,,,da verificare
-Padova,Camposampiero,1,,,,,,da verificare
-Padova,Candiana,1,,,,,,da verificare
-Padova,Carmignano di Brenta,1,,,,,,da verificare
-Padova,Cartura,1,,,,,,da verificare
-Padova,Casale di Scodosia,1,,,,,,da verificare
-Padova,Casalserugo,1,,,,,,da verificare
-Padova,Castelbaldo,1,,,,,,da verificare
-Padova,Cervarese Santa Croce,1,,,,,,da verificare
-Padova,Cittadella,1,,,,,,da verificare
-Padova,Codevigo,1,,,,,,da verificare
-Padova,Conselve,2,,,,,,da verificare
-Padova,Curtarolo,3,,,,,,da verificare
-Padova,Due Carrare,1,,,,,,da verificare
-Padova,Este,2,,,,,,da verificare
-Padova,Fontaniva,1,,,,,,da verificare
-Padova,Galliera Veneta,2,,,,,,da verificare
-Padova,Galzignano Terme,1,,,,,,da verificare
-Padova,Gazzo,1,,,,,,da verificare
-Padova,Granze,1,,,,,,da verificare
-Padova,Legnaro,1,,,,,,da verificare
-Padova,Limena,2,,,,,,da verificare
-Padova,Loreggia,2,,,,,,da verificare
-Padova,Lozzo Atestino,1,,,,,,da verificare
-Padova,Masera' di Padova,1,,,,,,da verificare
-Padova,Merlara,1,,,,,,da verificare
-Padova,Mestrino,1,,,,,,da verificare
-Padova,Monselice,2,,,,,,da verificare
-Padova,Montagnana,1,,,,,,da verificare
-Padova,Montegrotto Terme,1,,,,,,da verificare
-Padova,Noventa Padovana,2,,,,,,da verificare
-Padova,Ospedaletto Euganeo,1,,,,,,da verificare
-Padova,Padova,18,,,,,,da verificare
-Padova,Piacenza d'Adige,1,,,,,,da verificare
-Padova,Piazzola sul Brenta,3,,,,,,da verificare
-Padova,Piombino Dese,3,,,,,,da verificare
-Padova,Piove di Sacco,3,,,,,,da verificare
-Padova,Polverara,1,,,,,,da verificare
-Padova,Ponso,1,,,,,,da verificare
-Padova,Ponte San Nicolo',2,,,,,,da verificare
-Padova,Rovolon,1,,,,,,da verificare
-Padova,Rubano,1,,,,,,da verificare
-Padova,San Giorgio delle Pertiche,4,,,,,,da verificare
-Padova,San Giorgio in Bosco,1,,,,,,da verificare
-Padova,San Pietro in Gu,1,,,,,,da verificare
-Padova,Sant'Angelo di Piove di Sacco,1,,,,,,da verificare
-Padova,Santa Giustina in Colle,2,,,,,,da verificare
-Padova,Saonara,2,,,,,,da verificare
-Padova,Selvazzano Dentro,1,,,,,,da verificare
-Padova,Stanghella,1,,,,,,da verificare
-Padova,Terrassa Padovana,1,,,,,,da verificare
-Padova,Tombolo,2,,,,,,da verificare
-Padova,Torreglia,1,,,,,,da verificare
-Padova,Trebaseleghe,2,,,,,,da verificare
-Padova,Tribano,1,,,,,,da verificare
-Padova,Urbana,1,,,,,,da verificare
-Padova,Veggiano,1,,,,,,da verificare
-Padova,Vigodarzere,4,,,,,,da verificare
-Padova,Vigonza,8,,,,,,da verificare
-Padova,Villa del Conte,2,,,,,,da verificare
-Padova,Villa Estense,1,,,,,,da verificare
-Padova,Villafranca Padovana,1,,,,,,da verificare
-Padova,Villanova di Camposampero,1,,,,,,da verificare
-Padova,Villanova di Camposampiero,2,,,,,,da verificare
-Padova,Vo',1,,,,,,da verificare
+Padova,Abano Terme,3,https://www.comune.abanoterme.pd.it/home,https://www.servizipubblicaamministrazione.it/servizi/saturnweb/Home.aspx?ce=bntrm1624,SaturnWeb,vietata,protocollo@abanoterme.net,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Agna,1,,https://servizionline.comune.agna.pd.it/c028002/mc/mc_p_ricerca.php,Halley,vietata,info@comune.agna.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Albignasego,1,https://www.comune.albignasego.pd.it/,https://servizi.comune.albignasego.pd.it/openweb/albo/albo_pretorio.php,OpenWeb,vietata,info@comune.albignasego.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Anguillara Veneta,1,https://www.comune.anguillaraveneta.it/,https://servizionline.comune.anguillaraveneta.pd.it/c028004/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.anguillaraveneta.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Baone,1,https://www.comune.baone.it/,https://servizionline.comune.baone.pd.it/c028009/mc/mc_p_ricerca.php,Halley,vietata,info@comune.baone.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Battaglia Terme,2,,https://servizionline.comune.battaglia-terme.pd.it/c028011/mc/mc_p_ricerca.php,Halley,vietata,info@comune.battaglia-terme.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Borgo Veneto,3,,https://servizionline.comune.borgoveneto.pd.it/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.borgoveneto.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Borgoricco,4,,https://servizionline.comune.borgoricco.pd.it/mc/mc_p_ricerca.php,Halley,vietata,segretario@comune.borgoricco.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Bovolenta,1,https://www.comune.bovolenta.pd.it/,https://albopretorio.comune.bovolenta.pd.it/c028014/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.bovolenta.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Brugine,1,,https://servizionline.comune.brugine.pd.it/c028015/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.brugine.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Cadoneghe,1,https://www.comune.cadoneghe.pd.it/,https://cadoneghe.comuneweb.it/ServiziOnLine/AlboPretorio/AlboPretorio,ServiziOnLine,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Campo San Martino,3,,https://servizionline.comune.camposanmartino.pd.it/c028020/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.camposanmartino.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Campodarsego,2,https://www.comune.campodarsego.pd.it/,https://attionline.comune.campodarsego.pd.it/openweb/albo/albo_pretorio.php,OpenWeb,vietata,protocollo@comune.campodarsego.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Camposampiero,1,,https://servizionline.comune.camposampiero.pd.it/c028019/mc/mc_p_ricerca.php,Halley,vietata,info@comune.camposampiero.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Candiana,1,,https://servizionline.comune.candiana.pd.it/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.candiana.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Carmignano di Brenta,1,https://www.comune.carmignanodibrenta.pd.it/home,https://www.servizipubblicaamministrazione.it/servizi/saturnweb/Pubblicazioni.aspx?RicCro=1&CE=crmgnnbrnt1441,SaturnWeb,vietata,protocollo@comune.carmignanodibrenta.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Cartura,1,https://www.comune.cartura.pd.it/home,https://sac5.halleysac.it/c028026/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.cartura.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Casale di Scodosia,1,,https://servizionline.comune.casale-di-scodosia.pd.it/c028027/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.casale-di-scodosia.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Casalserugo,1,,https://servizionline.comune.casalserugo.pd.it/c028028/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.casalserugo.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Castelbaldo,1,,https://servizionline.comune.castelbaldo.pd.it/c028029/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.castelbaldo.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Cervarese Santa Croce,1,,https://www.servizipubblicaamministrazione.it/servizi/saturnweb/Home.aspx?ce=crvrsscrc1460,SaturnWeb,vietata,,"verificato 21/12/2026 dal PC di Manuel - serve permesso (solo PEC, nessuna email ordinaria trovata)"
+Padova,Cittadella,1,https://www.comune.cittadella.pd.it/,https://servizi-cittadella.e-pal.it/AlboOnline/ricercaAlbo,da identificare,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Codevigo,1,https://www.comune.codevigo.pd.it/,https://servizi.comune.codevigo.pd.it/ServiziOnLine/AlboPretorio/AlboPretorio,ServiziOnLine,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Conselve,2,https://www.comune.conselve.pd.it/it,https://conselve.trasparenza-valutazione-merito.it/web/trasparenza/albo-pretorio,Maggioli,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Curtarolo,3,,https://servizionline.comune.curtarolo.pd.it/c028036/mc/mc_p_ricerca.php,Halley,vietata,urp@comune.curtarolo.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Due Carrare,1,https://www.comuneduecarrare.it/,https://servizionline.comune.duecarrare.pd.it/mc/mc_p_ricerca.php,Halley,vietata,amministrazione@comune.duecarrare.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Este,2,https://www.comune.este.pd.it/home,https://este.trasparenza-valutazione-merito.it/web/amministrazionetrasparente/albo-pretorio,Maggioli,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Fontaniva,1,,https://servizionline.comune.fontaniva.pd.it/c028038/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.fontaniva.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Galliera Veneta,2,,https://servizionline.comune.gallieraveneta.pd.it/c028039/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.gallieraveneta.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Galzignano Terme,1,,https://servizionline.comune.galzignanoterme.pd.it/c028040/mc/mc_p_ricerca.php,Halley,vietata,info@galzignanoterme.org,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Gazzo,1,,https://servizionline.comune.gazzo.pd.it/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.gazzo.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Granze,1,https://www.comune.granze.pd.it/,https://www.servizipubblicaamministrazione.it/servizi/saturnweb/Home.aspx?Ce=grnz1448,SaturnWeb,vietata,info@comune.granze.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Legnaro,1,,https://servizionline.comune.legnaro.pd.it/mc/mc_p_ricerca.php,Halley,vietata,affarigenerali@comune.legnaro.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Limena,2,,https://servizionline.comune.limena.pd.it/c028045/mc/mc_p_ricerca.php,Halley,vietata,segreteria.generale@comune.limena.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Loreggia,2,https://www.comune.loreggia.pd.it/home,https://servizionline.hspromilaprod.hypersicapp.net/cmsloreggia/portale/albopretorio/albopretorioconsultazione.aspx?P=400,Hypersic,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Lozzo Atestino,1,,https://www.halleysac.it/c028047/mc/mc_p_ricerca.php,Halley,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Masera' di Padova,1,,https://servizionline.comune.masera.pd.it/c028048/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.masera.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Merlara,1,,https://servizionline.comune.merlara.pd.it/c028053/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.merlara.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Mestrino,1,https://www.comune.mestrino.pd.it/,https://servizi.comune.mestrino.pd.it/ServiziOnLine/AlboPretorio/AlboPretorio,ServiziOnLine,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Monselice,2,,https://servizionline.comune.monselice.padova.it/c028055/mc/mc_p_ricerca.php,Halley,vietata,urp@comune.monselice.padova.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Montagnana,1,https://www.comune.montagnana.pd.it/,http://www.servizipubblicaamministrazione.it/servizi/saturnweb/Home.aspx?Ce=mntgnn1327,SaturnWeb,vietata,protocollo@comune.montagnana.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Montegrotto Terme,1,,https://servizionline.comune.montegrottoterme.pd.it/c028057/mc/mc_p_ricerca.php,Halley,vietata,protocollo@montegrotto.org,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Noventa Padovana,2,,https://servizionline.comune.noventa.pd.it/c028058/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.noventa.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Ospedaletto Euganeo,1,https://www.comune.ospedalettoeuganeo.pd.it/it,https://servizionline.hspromilaprod.hypersicapp.net/cmsospeuganeo/portale/albopretorio/albopretorioconsultazione.aspx?P=400,Hypersic,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Padova,18,https://www.comune.padova.it/,https://albopretorio.comune.padova.it/,altro,vietata,urp@comune.padova.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Piacenza d'Adige,1,,https://servizionline.comune.piacenza-d-adige.pd.it/c028062/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.piacenza-d-adige.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Piazzola sul Brenta,3,https://www.comune.piazzolasulbrenta.pd.it/,https://servizi.comune.piazzolasulbrenta.pd.it/openweb/albo/albo_pretorio.php,OpenWeb,vietata,protocollo@comune.piazzola.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Piombino Dese,3,https://www.comune.piombinodese.pd.it/,https://servizi.comune.piombinodese.pd.it/ServiziOnLine/AlboPretorio/AlboPretorio,ServiziOnLine,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Piove di Sacco,3,https://www.comune.piovedisacco.pd.it/it,https://piovedisacco.trasparenza-valutazione-merito.it/web/trasparenza/albo-pretorio,Maggioli,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Polverara,1,https://www.comune.polverara.pd.it/home,https://servizionline.comune.polverara.pd.it/c028066/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.polverara.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Ponso,1,,https://servizionline.comune.ponso.pd.it/mc/mc_p_ricerca.php,Halley,vietata,comune@comune.ponso.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Ponte San Nicolo',2,,https://servizionline.comune.pontesannicolo.pd.it/c028069/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.pontesannicolo.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Rovolon,1,,https://servizionline.comune.rovolon.pd.it/c028071/mc/mc_p_ricerca.php,Halley,vietata,info@comune.rovolon.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Rubano,1,https://www.comune.rubano.pd.it/it,https://rubano.trasparenza-valutazione-merito.it/web/trasparenza/albo-pretorio,Maggioli,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,San Giorgio delle Pertiche,4,https://www.comune.sangiorgiodellepertiche.pd.it/,https://sac3.halleysac.it/c028075/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.sangiorgiodellepertiche.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,San Giorgio in Bosco,1,,https://servizionline.comune.sangiorgioinbosco.pd.it/c028076/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.sangiorgioinbosco.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,San Pietro in Gu,1,,https://servizionline.comune.sanpietroingu.pd.it/c028078/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.sanpietroingu.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Sant'Angelo di Piove di Sacco,1,https://www.comune.santangelodipiovedisacco.pd.it/,https://servizi.comune.santangelodipiovedisacco.pd.it/ServiziOnLine/AlboPretorio/AlboPretorio,ServiziOnLine,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Santa Giustina in Colle,2,,https://servizi.comune.santa-giustina-in-colle.pd.it/ServiziOnLine/AlboPretorio/AlboPretorio,ServiziOnLine,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Saonara,2,,https://servizionline.comune.saonara.pd.it/c028085/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.saonara.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Selvazzano Dentro,1,,https://servizionline.comune.selvazzano-dentro.pd.it/c028086/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.selvazzano-dentro.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Stanghella,1,https://www.comune.stanghella.pd.it/,https://www.servizipubblicaamministrazione.it/servizi/saturnweb/Home.aspx?Ce=stnghll1434,SaturnWeb,vietata,segreteria@comune.stanghella.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Terrassa Padovana,1,,https://terrassapadovana.trasparenza-valutazione-merito.it/web/trasparenza/albo-pretorio,Maggioli,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Tombolo,2,https://www.comune.tombolo.pd.it/home,https://tombolo.trasparenza-valutazione-merito.it/web/trasparenza/albo-pretorio,Maggioli,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Torreglia,1,,https://servizionline.comune.torreglia.pd.it/c028092/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.torreglia.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Trebaseleghe,2,https://www.comune.trebaseleghe.pd.it/home,https://trebaseleghe.trasparenza-valutazione-merito.it/web/trasparenza/albo-pretorio,Maggioli,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Tribano,1,,https://servizionline.comune.tribano.pd.it/c028094/mc/mc_p_ricerca.php,Halley,vietata,info@comune.tribano.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Urbana,1,https://comune.urbana.pd.it/,https://servizionline.comune.urbana.pd.it/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.urbana.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Veggiano,1,,https://servizionline.comune.veggiano.pd.it/c028096/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.veggiano.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Vigodarzere,4,https://www.comune.vigodarzere.pd.it/it,https://vigodarzere.trasparenza-valutazione-merito.it/web/trasparenza/albo-pretorio,Maggioli,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Vigonza,8,https://www.comune.vigonza.pd.it/it,https://vigonza.trasparenza-valutazione-merito.it/web/trasparenza/albo-pretorio,Maggioli,consentita,,verificato 21/12/2026 dal PC di Manuel - lettura consentita
+Padova,Villa del Conte,2,,https://servizionline.comune.villa-del-conte.pd.it/c028101/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.villa-del-conte.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Villa Estense,1,,https://servizionline.comune.villaestense.pd.it/mc/mc_p_ricerca.php,Halley,vietata,info@comune.villaestense.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Villafranca Padovana,1,,https://servizionline.comune.villafranca.pd.it/c028103/mc/mc_p_ricerca.php,Halley,vietata,segreteria@comune.villafranca.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Villanova di Camposampiero,2,,https://servizionline.comune.villanova.pd.it/c028104/mc/mc_p_ricerca.php,Halley,vietata,protocollo@comune.villanova.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
+Padova,Vo',1,,https://servizionline.comune.vo.pd.it/c028105/mc/mc_p_ricerca.php,Halley,vietata,info@comune.vo.pd.it,verificato 21/12/2026 dal PC di Manuel - serve permesso
 Rovigo,Adria,2,,,,,,da verificare
 Rovigo,Ariano nel Polesine,2,,,,,,da verificare
 Rovigo,Badia Polesine,7,,,,,,da verificare
