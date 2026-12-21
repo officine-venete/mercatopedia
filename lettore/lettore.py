@@ -52,11 +52,13 @@ PAUSA = 2.0
 # Parole che indicano un atto sul commercio ambulante. Volutamente larghe:
 # il filtro fine (bando vero o no) lo farà Gemini.
 PAROLE = re.compile(
-    r"posteggi|posteggio|aree pubbliche|area pubblica|commercio su a|ambulant|"
+    r"posteggi|posteggio|commercio su a|ambulant|"
     r"mercat[oi] settimanal|mercat[oi] (?:del|di|in|comunal|rional|agricol)|"
     r"\bfier[ae]\b|spunta|concession[ei].{0,40}(?:posteggi|mercat|aree pubbl)|"
     r"commercio itinerante|hobbisti|mercatin",
     re.I)
+# "aree pubbliche" da sola è troppo generica ("manutenzione edifici ed aree
+# pubbliche"): si tiene solo "commercio su aree pubbliche".
 # Parole che escludono falsi positivi frequenti.
 ESCLUDI = re.compile(r"\bliste? di leva\b|matrimoni|elettoral", re.I)
 

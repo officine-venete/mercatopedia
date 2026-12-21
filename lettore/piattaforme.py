@@ -129,6 +129,8 @@ def _trova_igrid(s, url):
     for el in soup.select("[data-mainurl*='/papca/igrid/']"):
         nome = (el.get("data-resource") or "").strip().lower()
         pid = el.get("data-parentid")
+        if not pid or pid == "null":
+            pid = el.get("data-idmenuitem")  # Eraclea: parentid vuoto, si usa l'id della voce di menu
         if nome == "albo pretorio" and pid and pid != "null":
             return s.get(urljoin(r.url, f"{el['data-mainurl'].rstrip('/')}/{pid}"))
     fr = soup.select_one("iframe[src*='papca']")
