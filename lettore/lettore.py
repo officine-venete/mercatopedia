@@ -26,6 +26,22 @@ from urllib.parse import urlparse
 
 import requests
 
+# Molti siti comunali non mandano il certificato "intermedio": il browser lo
+# recupera da solo, Python no (SSLError). truststore usa i certificati di
+# Windows, che si comporta come il browser.
+try:
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
+
+# Scrive ogni riga subito (anche se l'uscita va in un file) e in UTF-8.
+try:
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+    sys.stderr.reconfigure(encoding="utf-8", line_buffering=True)
+except AttributeError:
+    pass
+
 sys.path.insert(0, str(Path(__file__).parent))
 from piattaforme import LETTORI, riconosci  # noqa: E402
 

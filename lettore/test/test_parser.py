@@ -45,6 +45,19 @@ def test_maggioli():
     assert a["id"] == "1857225" and a["data"] == "21/12/2026" and a["fine"] == "05/01/2027"
     assert a["link"].endswith("display/1857225?p_p_state=pop_up")
 
+def test_maggioli_menu():
+    """Pagina 'albo-pretorio' con il menu: l'elenco va costruito da data-mainurl + data-parentid."""
+    menu = '<html><body><li data-resource="Albo pretorio" data-parentid="10497" data-mainurl="/web/trasparenza/papca-ap/-/papca/igrid/22484"></li></body></html>'
+    elenco = (D/"mogliano.html").read_text()
+    base = "https://moglianoveneto.trasparenza-valutazione-merito.it"
+    pagine = {base + "/web/trasparenza/albo-pretorio": menu,
+              base + "/web/trasparenza/papca-ap/-/papca/igrid/22484/10497": elenco}
+    class S:
+        def get(self, url, **k):
+            return Finta(pagine[url], url) if url in pagine else None
+    atti = p.leggi_maggioli(S(), base + "/web/trasparenza/albo-pretorio", pagine=1)
+    assert len(atti) == 1 and atti[0]["id"] == "1857225"
+
 def test_filtro():
     si = ["Bando per l'assegnazione dei posteggi liberi nel mercato settimanale",
           "Avviso pubblico concessioni di posteggio su aree pubbliche - fiera di San Martino",

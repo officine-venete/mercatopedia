@@ -97,7 +97,11 @@ def allegati_serviziononline(s, url, atto):
     for a in d.select("a[href*='FileDownload.aspx']"):
         if "eliminaFirma" in a["href"]:
             continue
-        out.append({"nome": _testo(a.find_parent(["tr", "li", "div"])) [:150],
+        nome = _testo(a) or _testo(a.find_parent(["tr", "li", "div"]))
+        parole = nome.split()
+        if len(parole) % 2 == 0 and parole[:len(parole)//2] == parole[len(parole)//2:]:
+            nome = " ".join(parole[:len(parole)//2])
+        out.append({"nome": nome[:150],
                     "url": urljoin(base + "/", a["href"])})
     return out
 
@@ -109,28 +113,30 @@ def allegati_serviziononline(s, url, atto):
 # categoria, oggetto, periodo-pubblicazione). Si va avanti con "Avanti".
 
 def _trova_igrid(s, url):
-    for tentativo in range(3):
-        r = s.get(url)
-        if r is None:
-            return None
-        if "/papca/" in r.url and "igrid" in r.url:
-            return r
-        soup = BeautifulSoup(r.text, "html.parser")
-        fr = soup.select_one("iframe[src*='papca']")
-        if fr:
-            return s.get(urljoin(r.url, fr["src"]))
-        link = None
-        for a in soup.find_all("a", href=True):
-            t = (_testo(a) + " " + a["href"]).lower()
-            if "dettaglio-albo-pretorio" in a["href"] and "albo pretorio" in t:
-                link = a["href"]
-                break
-            if "papca" in a["href"] and "igrid" in a["href"]:
-                link = a["href"]
-                break
-        if not link:
-            return None
-        url = urljoin(r.url, link)
+    """Trova la pagina con l'elenco degli atti. Tre casi visti:
+    - la pagina contiene già l'elenco (Spinea);
+    - il menu ha un elemento data-resource="Albo pretorio" con data-mainurl
+      (.../papca/igrid/N) e data-parentid (M): l'elenco è .../igrid/N/M
+      (Mogliano, Mirano, Este...). L'iframe lo crea il JavaScript, quindi
+      nel sorgente non c'è;
+    - in mancanza, un link diretto a .../papca/igrid/..."""
+    r = s.get(url)
+    if r is None:
+        return None
+    soup = BeautifulSoup(r.text, "html.parser")
+    if soup.select("tr[data-id]"):
+        return r
+    for el in soup.select("[data-mainurl*='/papca/igrid/']"):
+        nome = (el.get("data-resource") or "").strip().lower()
+        pid = el.get("data-parentid")
+        if nome == "albo pretorio" and pid and pid != "null":
+            return s.get(urljoin(r.url, f"{el['data-mainurl'].rstrip('/')}/{pid}"))
+    fr = soup.select_one("iframe[src*='papca']")
+    if fr:
+        return s.get(urljoin(r.url, fr["src"]))
+    for a in soup.find_all("a", href=True):
+        if "/papca/igrid/" in a["href"]:
+            return s.get(urljoin(r.url, a["href"]))
     return None
 
 
