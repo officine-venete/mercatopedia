@@ -24,3 +24,28 @@ Risultati in `dati/bandi/candidati.json` (atti da analizzare) e
 
 ## Prove
 `python lettore/test/test_parser.py` prova i lettori su pagine salvate, senza internet.
+
+## Classificazione con Gemini (`classifica.py`)
+
+Per ogni atto trovato dal lettore, Gemini decide se è un **bando**, un **avviso** sui mercati,
+un **altro atto sul commercio** (regolamenti, tariffe, graduatorie) o da **scartare**.
+Solo per i bandi scarica il PDF e ne estrae i dettagli (mercato o fiera, giorno, settore,
+numero posteggi, scadenza, come fare domanda, riassunto).
+
+Protezione dei dati: il piano gratuito di Gemini può usare i contenuti inviati per migliorare
+i prodotti Google. Per questo a Gemini va solo l'oggetto degli atti; il PDF solo per i bandi,
+mai per le graduatorie (che contengono nomi). Il riassunto non deve contenere nomi di persone.
+
+### Preparazione (una volta sola)
+1. Prendi la chiave da https://aistudio.google.com/apikey (accesso con il tuo account Google).
+2. Nel prompt dei comandi scrivi (al posto di LA_TUA_CHIAVE la chiave vera):
+   `setx GEMINI_API_KEY "LA_TUA_CHIAVE"` e poi chiudi e riapri il prompt.
+   La chiave resta solo sul PC: non va scritta nei file né mandata in chat.
+
+### Prove
+```
+python lettore\classifica.py --prova      # 4 esempi inventati, deve dire 4 su 4
+python lettore\classifica.py --pdf URL    # dettagli da un PDF di bando qualsiasi
+python lettore\classifica.py              # classifica gli atti trovati dal lettore
+```
+Se Google cambia nome al modello: `setx GEMINI_MODEL "nome-modello"`.
