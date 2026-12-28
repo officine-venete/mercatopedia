@@ -6,7 +6,7 @@ Uso (dalla cartella del progetto):
     python lettore/lettore.py --provincia Treviso
 
 Per ogni albo leggibile in dati/comuni_da_verificare.csv:
-  1. controlla robots.txt (se vieta, salta);
+  1. controlla robots.txt (se vieta o non si riesce a leggerlo, salta);
   2. legge gli atti più recenti;
   3. tiene quelli che parlano di commercio su aree pubbliche / posteggi / mercati / fiere;
   4. per quelli nuovi scarica il dettaglio con gli allegati;
@@ -77,16 +77,27 @@ class Sessione:
         base = f"{p.scheme}://{p.netloc}"
         if base not in self.robots:
             rp = urllib.robotparser.RobotFileParser()
-            try:
-                r = self.s.get(base + "/robots.txt", timeout=20)
-                if r.status_code == 200 and "html" not in r.headers.get("content-type", ""):
-                    rp.parse(r.text.splitlines())
-                elif r.status_code in (401, 403):
-                    rp.disallow_all = True
-                else:
-                    rp.parse([])
-            except requests.RequestException:
-                rp.parse([])
+            # Strada prudente: se non si riesce a sapere cosa dice robots.txt
+            # (sito giù, errore del server, accesso negato), il sito si salta.
+            problema = None
+            for prova in range(2):
+                if prova:
+                    time.sleep(5)
+                try:
+                    r = self.s.get(base + "/robots.txt", timeout=20)
+                except requests.RequestException as e:
+                    problema = type(e).__name__
+                    continue
+                problema = None if r.status_code in (200, 404, 410) else f"HTTP {r.status_code}"
+                if not problema:
+                    break
+            if problema:
+                print(f"   robots.txt non leggibile ({problema}): salto {base} per prudenza")
+                rp.disallow_all = True
+            elif r.status_code == 200 and "html" not in r.headers.get("content-type", ""):
+                rp.parse(r.text.splitlines())
+            else:
+                rp.parse([])   # il file non esiste: nessun divieto
             self.robots[base] = rp
         return self.robots[base]
 

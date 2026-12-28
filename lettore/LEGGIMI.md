@@ -28,9 +28,10 @@ Risultati in `dati/bandi/candidati.json` (atti da analizzare) e
 ## Classificazione con Gemini (`classifica.py`)
 
 Per ogni atto trovato dal lettore, Gemini decide se è un **bando**, un **avviso** sui mercati,
+una **ricognizione** dei posteggi (può anticipare un bando),
 un **altro atto sul commercio** (regolamenti, tariffe, graduatorie) o da **scartare**.
 Solo per i bandi scarica il PDF e ne estrae i dettagli (mercato o fiera, giorno, settore,
-numero posteggi, scadenza, come fare domanda, riassunto).
+numero posteggi, posteggi riservati, scadenza, come fare domanda, riassunto).
 
 Protezione dei dati: il piano gratuito di Gemini può usare i contenuti inviati per migliorare
 i prodotti Google. Per questo a Gemini va solo l'oggetto degli atti; il PDF solo per i bandi,
@@ -44,7 +45,7 @@ mai per le graduatorie (che contengono nomi). Il riassunto non deve contenere no
 
 ### Prove
 ```
-python lettore\classifica.py --prova      # 4 esempi inventati, deve dire 4 su 4
+python lettore\classifica.py --prova      # 6 esempi inventati, deve dire 6 su 6
 python lettore\classifica.py --pdf URL    # dettagli da un PDF di bando qualsiasi
 python lettore\classifica.py              # classifica gli atti trovati dal lettore
 ```

@@ -2,7 +2,8 @@
 
 Prende gli atti "da_analizzare" in dati/bandi/candidati.json e, per ciascuno:
   1. chiede a Gemini, dal solo OGGETTO, se è un bando, un avviso sui mercati,
-     un altro atto sul commercio (regolamenti, tariffe, graduatorie) o da scartare;
+     una ricognizione dei posteggi, un altro atto sul commercio (regolamenti,
+     tariffe, graduatorie) o da scartare;
   2. solo per i BANDI scarica il PDF dell'atto e chiede a Gemini i dettagli
      (mercato o fiera, giorno, settore, numero posteggi, scadenza, riassunto).
 Le graduatorie non vengono mai mandate a Gemini come PDF, perché contengono
@@ -29,12 +30,13 @@ import requests
 sys.path.insert(0, str(Path(__file__).parent))
 from lettore import RADICE, Sessione, carica  # noqa: E402
 
-MODELLO = os.environ.get("GEMINI_MODEL", "gemini-flash-latest")
+MODELLO = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 URL_API = "https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent"
 PAUSA_API = 7          # secondi tra due chiamate: resta sotto i limiti del piano gratuito
+ATTESA_RISPOSTA = 60   # secondi oltre i quali si considera che Gemini non risponde
 MAX_PDF = 15 * 1024 * 1024
 
-CATEGORIE = ["bando", "avviso", "altro_commercio", "scarta"]
+CATEGORIE = ["bando", "avviso", "ricognizione", "altro_commercio", "scarta"]
 
 ISTRUZIONI_1 = """Sei l'assistente di Mercatopedia, un sito gratuito per i commercianti ambulanti italiani.
 Ricevi l'OGGETTO di un atto pubblicato sull'albo pretorio di un Comune e devi classificarlo:
@@ -42,8 +44,14 @@ Ricevi l'OGGETTO di un atto pubblicato sull'albo pretorio di un Comune e devi cl
   nei posteggi isolati o nei mercatini (nuovi posteggi, posteggi liberi o vacanti, riassegnazioni,
   rinnovi delle concessioni con procedura di selezione, migliorie aperte a domanda).
 - "avviso": notizie utili per chi frequenta i mercati: mercato spostato, anticipato, sospeso,
-  annullato, straordinario, cambio di calendario o di area.
-- "altro_commercio": atti sul commercio su aree pubbliche che non sono né bandi né avvisi:
+  annullato, straordinario, cambio di calendario o di area. Vanno qui anche le fiere e le
+  manifestazioni di vendita in cui i protagonisti sono gli ambulanti (es. "Ambulanti di via Roma").
+  Vanno qui anche le ordinanze di viabilità che indicano date particolari del mercato (es. il mercato
+  si tiene il 24 e il 31 dicembre), ma non quelle sulla viabilità ordinaria di tutto l'anno.
+  Non vanno qui i mercatini di Natale e gli eventi senza riferimento agli ambulanti.
+- "ricognizione": ricognizione o censimento, da parte del Comune, delle aree o dei posteggi per il
+  commercio su aree pubbliche (es. ai sensi dell'art. 11 della legge 214/2023): può anticipare un bando.
+- "altro_commercio": atti sul commercio su aree pubbliche che non sono né bandi, né avvisi, né ricognizioni:
   regolamenti, tariffe e canoni, graduatorie ed esiti, delibere di istituzione di mercati, spunta.
 - "scarta": tutto il resto (lavori, forniture, viabilità non legata al mercato, eventi, personale...).
 Rispondi solo in JSON."""
@@ -63,6 +71,9 @@ Regole:
 - Non riportare MAI nomi, codici fiscali o altri dati di persone.
 - Se un dato non c'è, usa null: non inventare.
 - Le date nel formato GG/MM/AAAA.
+- In posteggi_riservati metti una voce per ogni gruppo di posteggi riservati a una categoria
+  (es. settore alimentare, produttori agricoli, persone con disabilità, imprese artigiane), con quanti
+  sono. Se non ce ne sono, lista vuota. Se ce ne sono, dillo in breve anche nel riassunto.
 - Il riassunto: massimo 300 caratteri, chiaro per un ambulante, con cosa si assegna, dove, quando
   scade e come si fa domanda (es. via PEC, SUAP, a mano)."""
 
@@ -77,12 +88,18 @@ SCHEMA_2 = {
         "settore": {"type": "STRING", "enum": ["alimentare", "non_alimentare", "entrambi", "non_indicato"]},
         "numero_posteggi": {"type": "INTEGER", "nullable": True},
         "riservati_produttori_agricoli": {"type": "BOOLEAN"},
+        "posteggi_riservati": {"type": "ARRAY", "items": {
+            "type": "OBJECT",
+            "properties": {"numero": {"type": "INTEGER", "nullable": True},
+                           "riservato_a": {"type": "STRING"}},
+            "required": ["riservato_a"]}},
         "scadenza_domande": {"type": "STRING", "nullable": True},
         "modalita_domanda": {"type": "STRING", "nullable": True},
         "riassunto": {"type": "STRING"},
         "affidabilita": {"type": "STRING", "enum": ["alta", "media", "bassa"]},
     },
-    "required": ["tipo", "luogo", "settore", "riassunto", "affidabilita", "riservati_produttori_agricoli"],
+    "required": ["tipo", "luogo", "settore", "riassunto", "affidabilita", "riservati_produttori_agricoli",
+                 "posteggi_riservati"],
 }
 
 
@@ -99,12 +116,19 @@ def chiedi_gemini(chiave, istruzioni, parti, schema, tentativi=4):
     }
     attesa = 20
     for n in range(tentativi):
-        r = requests.post(URL_API.format(m=MODELLO), json=corpo, timeout=120,
-                          headers={"x-goog-api-key": chiave, "Content-Type": "application/json"})
-        if r.status_code == 429 or r.status_code >= 500:
-            print(f"   Gemini occupato (HTTP {r.status_code}), riprovo tra {attesa} s")
-            time.sleep(attesa)
-            attesa *= 2
+        problema = None
+        try:
+            r = requests.post(URL_API.format(m=MODELLO), json=corpo, timeout=ATTESA_RISPOSTA,
+                              headers={"x-goog-api-key": chiave, "Content-Type": "application/json"})
+            if r.status_code == 429 or r.status_code >= 500:
+                problema = f"HTTP {r.status_code}"
+        except (requests.Timeout, requests.ConnectionError) as e:
+            problema = type(e).__name__
+        if problema:
+            if n < tentativi - 1:
+                print(f"   Gemini non disponibile ({problema}), riprovo tra {attesa} s")
+                time.sleep(attesa)
+                attesa *= 2
             continue
         if r.status_code != 200:
             raise ErroreGemini(f"HTTP {r.status_code}: {r.text[:300]}")
@@ -114,7 +138,7 @@ def chiedi_gemini(chiave, istruzioni, parti, schema, tentativi=4):
             return json.loads(testo)
         except (KeyError, IndexError, json.JSONDecodeError) as e:
             raise ErroreGemini(f"risposta non valida: {str(dati)[:300]}") from e
-    raise ErroreGemini("troppi tentativi falliti (limite del piano gratuito?)")
+    raise ErroreGemini("troppi tentativi falliti (Gemini sovraccarico, internet assente o limite del piano gratuito)")
 
 
 def classifica_oggetto(chiave, atto):
@@ -160,6 +184,12 @@ ESEMPI = [  # inventati, solo per provare: nessuno è un atto vero
     {"comune": "Esempio", "tipo": "Determinazioni",
      "oggetto": "AFFIDAMENTO PER LA FORNITURA DI MATERIALI DA FERRAMENTA PER MANUTENZIONI EDIFICI ED AREE PUBBLICHE",
      "atteso": "scarta"},
+    {"comune": "Esempio", "tipo": "Delibere di Giunta",
+     "oggetto": "MANIFESTAZIONE LOCALE \"GLI AMBULANTI IN PIAZZA\" DI DOMENICA 14 MARZO: RICONOSCIMENTO E DIRETTIVE",
+     "atteso": "avviso"},
+    {"comune": "Esempio", "tipo": "Determinazioni",
+     "oggetto": "RICOGNIZIONE ANNUALE DEI POSTEGGI DEL MERCATO SETTIMANALE AI SENSI DELL'ART. 11 LEGGE 214/2023",
+     "atteso": "ricognizione"},
 ]
 
 
@@ -217,4 +247,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ErroreGemini as e:
+        print(f"Prova non riuscita: {e}")
+        sys.exit(1)

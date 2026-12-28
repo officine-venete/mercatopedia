@@ -24,6 +24,24 @@ def test_classifica_e_ritenta(monkey=None):
     assert r["categoria"] == "bando" and len(chiamate) == 2
     assert chiamate[1]["generationConfig"]["responseMimeType"] == "application/json"
 
+def test_gemini_che_non_risponde():
+    chiamate = []
+    def finto_post(url, json=None, timeout=None, headers=None):
+        chiamate.append(1)
+        if len(chiamate) == 1:
+            raise k.requests.ReadTimeout("lento")
+        return risposta({"categoria": "avviso", "motivo": "m"})
+    k.requests.post = finto_post
+    k.time.sleep = lambda s: None
+    assert k.classifica_oggetto("x", {"oggetto": "o"})["categoria"] == "avviso"
+    def mai(*a, **kw): raise k.requests.ConnectionError("giu")
+    k.requests.post = mai
+    try:
+        k.classifica_oggetto("x", {"oggetto": "o"})
+    except k.ErroreGemini:
+        return
+    raise AssertionError("doveva dare ErroreGemini")
+
 def test_pdf_solo_se_vero_pdf():
     class Resp: 
         def __init__(self, c): self.content = c
