@@ -12,10 +12,14 @@ import sys
 import time
 import unicodedata
 import urllib.robotparser
+from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lettore"))
+from permessi import ESITO_AMBIGUO, halley_ambiguo  # noqa: E402
 
 UA = "MercatopediaBot/0.1 (+https://github.com/officine-venete/mercatopedia)"
 SIGLE = {"TV": "Treviso", "PD": "Padova", "VI": "Vicenza", "VR": "Verona",
@@ -217,6 +221,8 @@ def controlla(r, sig, mail):
             ok = consentito(albo)
             _, testo = robots(albo)
             lettura = {True: "consentita", False: "vietata da robots.txt", None: "sito non raggiungibile"}[ok]
+            if ok is False and halley_ambiguo(testo):
+                lettura = ESITO_AMBIGUO
         else:
             lettura, testo = "albo non trovato", ""
         riga = ({"comune": nome, "n_mercati": r["n_mercati"], "sito": home, "albo": albo,

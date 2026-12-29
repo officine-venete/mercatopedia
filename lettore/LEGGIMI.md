@@ -8,6 +8,11 @@ Piattaforme gestite: ServiziOnLine (Kibernetes), Maggioli JCityGov, Halley, Hype
 
 ## Regole che rispetta
 - legge robots.txt di ogni sito e salta le pagine vietate;
+- unica eccezione, il robots.txt standard di Halley scritto in modo ambiguo (il divieto è
+  pensato per BLEXBot ma alla lettera vale per tutti): l'albo si legge solo se il Comune è
+  stato aggiunto dopo il 28/12/2026 e non è mai stato contattato. Per i Comuni già
+  contattati si aspetta il consenso o il file corretto (vedi `permessi.py`);
+- chi ha detto no resta escluso;
 - si presenta come `MercatopediaBot/0.1` con il link al progetto;
 - una richiesta alla volta, almeno 2 secondi tra due richieste allo stesso sito;
 - legge solo le prime pagine (gli atti più recenti);

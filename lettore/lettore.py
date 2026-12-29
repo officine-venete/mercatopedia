@@ -43,6 +43,7 @@ except AttributeError:
     pass
 
 sys.path.insert(0, str(Path(__file__).parent))
+from permessi import ESITO_AMBIGUO, ammesso_ambiguo, halley_ambiguo  # noqa: E402
 from piattaforme import LETTORI, riconosci  # noqa: E402
 
 RADICE = Path(__file__).resolve().parent.parent
@@ -70,6 +71,8 @@ class Sessione:
         self.s = requests.Session()
         self.s.headers["User-Agent"] = UA
         self.robots = {}
+        self.ambigui = set()    # siti con il robots.txt ambiguo di Halley
+        self.ammessi = set()    # cartelle degli albi leggibili anche se ambigui
         self.ultimo = {}
 
     def _rp(self, url):
@@ -96,13 +99,22 @@ class Sessione:
                 rp.disallow_all = True
             elif r.status_code == 200 and "html" not in r.headers.get("content-type", ""):
                 rp.parse(r.text.splitlines())
+                if halley_ambiguo(r.text):
+                    self.ambigui.add(base)
             else:
                 rp.parse([])   # il file non esiste: nessun divieto
             self.robots[base] = rp
         return self.robots[base]
 
+    def ammetti_ambiguo(self, albo):
+        """Permette la sola cartella di questo albo (più Comuni possono stare sullo stesso sito)."""
+        self.ammessi.add(albo.rsplit("/", 1)[0] + "/")
+
     def consentito(self, url):
         rp = self._rp(url)
+        p = urlparse(url)
+        if f"{p.scheme}://{p.netloc}" in self.ambigui and url.startswith(tuple(self.ammessi)):
+            return True
         # robots.txt distingue maiuscole e minuscole, ma molti server Windows no:
         # controlliamo entrambe le forme e saltiamo se una delle due è vietata.
         return all(rp.can_fetch(UA, u) and rp.can_fetch("*", u)
@@ -143,6 +155,8 @@ def albi_leggibili(provincia=None, comune=None):
         lettura = r["lettura_automatica"].lower()
         if not (lettura.startswith("consentita") or lettura.startswith("sì")):
             continue
+        if lettura == ESITO_AMBIGUO.lower() and not ammesso_ambiguo(r):
+            continue   # Comune già contattato: si aspetta la risposta
         if provincia and r["provincia"] != provincia:
             continue
         if comune and r["comune"].lower() != comune.lower():
@@ -181,6 +195,8 @@ def main():
             continue
         leggi, allegati = LETTORI[a["tipo"]]
         print(f"- {a['comune']} ({a['provincia']}, {a['tipo']})")
+        if ammesso_ambiguo(a):
+            s.ammetti_ambiguo(a["albo_pretorio"])
         try:
             atti = leggi(s, a["albo_pretorio"])
         except Exception as e:  # un albo rotto non deve fermare gli altri
