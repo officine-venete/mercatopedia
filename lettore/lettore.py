@@ -19,7 +19,6 @@ import json
 import re
 import sys
 import time
-import urllib.robotparser
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import urlparse
@@ -43,7 +42,7 @@ except AttributeError:
     pass
 
 sys.path.insert(0, str(Path(__file__).parent))
-from permessi import ESITO_AMBIGUO, ammesso_ambiguo, halley_ambiguo  # noqa: E402
+from permessi import ESITO_AMBIGUO, ammesso_ambiguo, halley_ambiguo, permesso, regole  # noqa: E402
 from piattaforme import LETTORI, riconosci  # noqa: E402
 
 RADICE = Path(__file__).resolve().parent.parent
@@ -79,7 +78,7 @@ class Sessione:
         p = urlparse(url)
         base = f"{p.scheme}://{p.netloc}"
         if base not in self.robots:
-            rp = urllib.robotparser.RobotFileParser()
+            rp = regole("")
             # Strada prudente: se non si riesce a sapere cosa dice robots.txt
             # (sito giù, errore del server, accesso negato), il sito si salta.
             problema = None
@@ -96,13 +95,12 @@ class Sessione:
                     break
             if problema:
                 print(f"   robots.txt non leggibile ({problema}): salto {base} per prudenza")
-                rp.disallow_all = True
+                rp[0].disallow_all = True
             elif r.status_code == 200 and "html" not in r.headers.get("content-type", ""):
-                rp.parse(r.text.splitlines())
+                rp = regole(r.text)
                 if halley_ambiguo(r.text):
                     self.ambigui.add(base)
-            else:
-                rp.parse([])   # il file non esiste: nessun divieto
+            # altrimenti il file non esiste: nessun divieto
             self.robots[base] = rp
         return self.robots[base]
 
@@ -115,10 +113,7 @@ class Sessione:
         p = urlparse(url)
         if f"{p.scheme}://{p.netloc}" in self.ambigui and url.startswith(tuple(self.ammessi)):
             return True
-        # robots.txt distingue maiuscole e minuscole, ma molti server Windows no:
-        # controlliamo entrambe le forme e saltiamo se una delle due è vietata.
-        return all(rp.can_fetch(UA, u) and rp.can_fetch("*", u)
-                   for u in (url, url.lower()))
+        return permesso(*rp, UA, url)
 
     def _attendi(self, url):
         h = urlparse(url).netloc
@@ -133,13 +128,21 @@ class Sessione:
     def post(self, url, **kw):
         return self._richiesta("post", url, **kw)
 
-    def _richiesta(self, metodo, url, **kw):
+    def _richiesta(self, metodo, url, riprova=False, **kw):
         if not self.consentito(url):
             print(f"   robots.txt vieta {url}")
             return None
         self._attendi(url)
         try:
             r = getattr(self.s, metodo)(url, timeout=30, **kw)
+        except requests.ConnectionError as e:
+            # alcuni server chiudono la connessione dopo qualche pagina: si
+            # riprova una volta sola, con calma, su una connessione nuova
+            if metodo == "get" and not riprova:
+                time.sleep(5)
+                return self._richiesta(metodo, url, riprova=True, **kw)
+            print(f"   errore {type(e).__name__} su {url}")
+            return None
         except requests.RequestException as e:
             print(f"   errore {type(e).__name__} su {url}")
             return None

@@ -3,10 +3,11 @@
 Ogni lettore riceve una sessione HTTP (che rispetta già robots.txt e le pause)
 e l'indirizzo dell'albo, e restituisce una lista di atti:
     {"id", "oggetto", "tipo", "data", "fine", "link"}
-Legge solo le prime pagine (gli atti più recenti): il controllo gira due volte
+Legge gli atti più recenti, fino a GIORNI giorni fa: il controllo gira due volte
 a settimana, quindi non serve scorrere tutto l'archivio.
 """
 import re
+from datetime import datetime, timedelta
 from urllib.parse import urljoin, urlparse, parse_qs
 
 from bs4 import BeautifulSoup
@@ -16,11 +17,31 @@ def _testo(el):
     return re.sub(r"\s+", " ", el.get_text(" ", strip=True)) if el else ""
 
 
+# I Comuni grandi pubblicano anche 40 atti al giorno: un numero fisso di pagine
+# farebbe perdere dei bandi tra un giro e l'altro (o se un giro salta).
+GIORNI = 10
+MAX_PAGINE = 40
+
+
+def _basta(atti_pagina, letti_prima, pagine, n):
+    """Ci si può fermare dopo la pagina n (la prima è 1)?"""
+    nuovi = [a for a in atti_pagina if a["id"] not in letti_prima]
+    if not nuovi or n >= (pagine or MAX_PAGINE):
+        return True
+    if pagine:
+        return False
+    try:
+        ultima = datetime.strptime(nuovi[-1]["data"], "%d/%m/%Y")
+    except ValueError:
+        return n >= 3
+    return n >= 2 and ultima < datetime.now() - timedelta(days=GIORNI)
+
+
 def riconosci(url):
     u = url.lower()
     if "/servizionline/albopretorio/" in u:
         return "serviziononline"
-    if "trasparenza-valutazione-merito.it" in u:
+    if "trasparenza-valutazione-merito.it" in u or "-online.altovicentino.it" in u:
         return "maggioli"
     if "mc_p_ricerca.php" in u:
         return "halley"
@@ -142,12 +163,13 @@ def _trova_igrid(s, url):
     return None
 
 
-def leggi_maggioli(s, url, pagine=2):
+def leggi_maggioli(s, url, pagine=None):
     r = _trova_igrid(s, url)
     atti = []
-    for _ in range(pagine):
+    for n in range(1, MAX_PAGINE + 1):
         if r is None:
             break
+        prima = len(atti)
         soup = BeautifulSoup(r.text, "html.parser")
         for tr in soup.select("tr[data-id]"):
             per = _testo(tr.select_one("td.periodo-pubblicazione")).split()
@@ -160,6 +182,8 @@ def leggi_maggioli(s, url, pagine=2):
                 "fine": per[1] if len(per) > 1 else "",
                 "link": urljoin(r.url, link["href"]) if link else r.url,
             })
+        if _basta(atti[prima:], {a["id"] for a in atti[:prima]}, pagine, n):
+            break
         avanti = next((a for a in soup.find_all("a", href=True)
                        if _testo(a) == "Avanti" and "paginationAction=NEXT" in a["href"]), None)
         if not avanti:
@@ -199,15 +223,15 @@ def allegati_maggioli(s, url, atto):
 # .../mc/mc_p_ricerca.php: 8 atti per pagina, i più recenti per primi,
 # pagine successive con ?pag=1, ?pag=2 ... Dettaglio: mc_p_dettaglio.php?id_pubbl=N
 
-def leggi_halley(s, url, pagine=3):
+def leggi_halley(s, url, pagine=None):
     base = url.split("?")[0]
     atti = []
-    for p in range(pagine):
+    for p in range(MAX_PAGINE):
+        prima = len(atti)
         r = s.get(base if p == 0 else f"{base}?&pag={p}")
         if r is None:
             break
         soup = BeautifulSoup(r.text, "html.parser")
-        trovati = 0
         for a in soup.select("a[href*='mc_p_dettaglio.php?id_pubbl=']"):
             tr = a.find_parent("tr")
             if tr is None:
@@ -232,8 +256,7 @@ def leggi_halley(s, url, pagine=3):
                 "link": urljoin(r.url, a["href"]),
                 "_doc": doc,
             })
-            trovati += 1
-        if trovati == 0:
+        if _basta(atti[prima:], {a["id"] for a in atti[:prima]}, pagine, p + 1):
             break
     # la stessa riga può comparire due volte (vista desktop e mobile)
     visti, unici = set(), []

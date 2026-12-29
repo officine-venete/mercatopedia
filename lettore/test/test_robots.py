@@ -23,6 +23,7 @@ def test_robots():
     giu = l.requests.ConnectionError("giu")
     assert esito(R(200, "User-agent: *\nDisallow: /privato")) is True
     assert esito(R(200, "User-agent: *\nDisallow: /")) is False
+    assert esito(R(200, "User-agent: *\nDisallow: /ALBO")) is False   # stessa cartella, maiuscole diverse
     assert esito(R(404)) is True          # file inesistente: nessun divieto
     assert esito(R(403)) is False
     assert esito(R(503)) is False         # non si sa cosa dice: si salta

@@ -15,7 +15,7 @@ Piattaforme gestite: ServiziOnLine (Kibernetes), Maggioli JCityGov, Halley, Hype
 - chi ha detto no resta escluso;
 - si presenta come `MercatopediaBot/0.1` con il link al progetto;
 - una richiesta alla volta, almeno 2 secondi tra due richieste allo stesso sito;
-- legge solo le prime pagine (gli atti più recenti);
+- legge solo gli atti degli ultimi 10 giorni circa;
 - non salva dati personali: solo oggetto, date, link e allegati dell'atto.
 
 ## Come si usa (sul PC di casa, connessione italiana)

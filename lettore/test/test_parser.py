@@ -58,6 +58,17 @@ def test_maggioli_menu():
     atti = p.leggi_maggioli(S(), base + "/web/trasparenza/albo-pretorio", pagine=1)
     assert len(atti) == 1 and atti[0]["id"] == "1857225"
 
+def test_quando_fermarsi():
+    from datetime import datetime, timedelta
+    g = lambda n, i: {"id": i, "data": (datetime.now() - timedelta(days=n)).strftime("%d/%m/%Y")}
+    assert not p._basta([g(0, "a")], set(), None, 2)       # ancora di oggi: si va avanti
+    assert not p._basta([g(30, "a")], set(), None, 1)      # almeno due pagine
+    assert p._basta([g(30, "a")], set(), None, 2)
+    assert p._basta([g(0, "a")], {"a"}, None, 2)           # pagina ripetuta: fine
+    assert p._basta([], set(), None, 1)
+    assert p._basta([g(0, "a")], set(), None, p.MAX_PAGINE)
+    assert p._basta([g(0, "a")], set(), 1, 1)
+
 def test_filtro():
     si = ["Bando per l'assegnazione dei posteggi liberi nel mercato settimanale",
           "Avviso pubblico concessioni di posteggio su aree pubbliche - fiera di San Martino",

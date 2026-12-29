@@ -11,7 +11,6 @@ import re
 import sys
 import time
 import unicodedata
-import urllib.robotparser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 
@@ -19,7 +18,13 @@ import requests
 from bs4 import BeautifulSoup
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lettore"))
-from permessi import ESITO_AMBIGUO, halley_ambiguo  # noqa: E402
+from permessi import ESITO_AMBIGUO, halley_ambiguo, permesso, regole  # noqa: E402
+
+try:  # certificati di Windows, come nel lettore: molti siti comunali ne hanno bisogno
+    import truststore
+    truststore.inject_into_ssl()
+except ImportError:
+    pass
 
 UA = "MercatopediaBot/0.1 (+https://github.com/officine-venete/mercatopedia)"
 SIGLE = {"TV": "Treviso", "PD": "Padova", "VI": "Vicenza", "VR": "Verona",
@@ -36,19 +41,18 @@ def robots(url):
     base = f"{p.scheme}://{p.netloc}"
     if base in _robots:
         return _robots[base]
-    rp = urllib.robotparser.RobotFileParser()
+    rp = regole("")
     testo = ""
     try:
         r = S.get(base + "/robots.txt", timeout=12)
         time.sleep(PAUSA)
         if r.status_code == 200 and "html" not in r.headers.get("content-type", ""):
             testo = r.text
-            rp.parse(testo.splitlines())
-        elif r.status_code in (401, 403):
-            rp.disallow_all = True
+            rp = regole(testo)
+        elif r.status_code not in (200, 404, 410):   # non si sa cosa dice: si salta
+            rp[0].disallow_all = True
             testo = f"HTTP {r.status_code}"
         else:
-            rp.parse([])
             testo = f"(nessun robots.txt, HTTP {r.status_code})"
     except Exception as e:  # sito irraggiungibile
         rp = None
@@ -61,7 +65,7 @@ def consentito(url):
     rp, _ = robots(url)
     if rp is None:
         return None
-    return rp.can_fetch(UA, url) and rp.can_fetch("*", url)
+    return permesso(*rp, UA, url)
 
 
 def get(url):
@@ -221,6 +225,8 @@ def controlla(r, sig, mail):
             ok = consentito(albo)
             _, testo = robots(albo)
             lettura = {True: "consentita", False: "vietata da robots.txt", None: "sito non raggiungibile"}[ok]
+            if testo.startswith("HTTP "):
+                lettura = f"robots.txt non leggibile ({testo})"
             if ok is False and halley_ambiguo(testo):
                 lettura = ESITO_AMBIGUO
         else:

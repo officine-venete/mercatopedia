@@ -10,10 +10,30 @@ Decisione del 28/12/2026:
 - chi ha detto no e chi ha un divieto chiaro: mai.
 """
 import re
+from urllib.robotparser import RobotFileParser
 
 ESITO_AMBIGUO = "sì (robots.txt Halley ambiguo: divieto pensato solo per BLEXBot)"
 # parole nella colonna "stato" che dicono che il Comune è già stato contattato
 CONTATTATO = re.compile(r"inviat|telefon|rispost|negat|esclus|consenso", re.I)
+
+
+def regole(testo):
+    """Regole di robots.txt lette due volte: com'è scritto e tutto in minuscolo.
+
+    Su molti server /Servizi/ e /servizi/ sono la stessa cartella, ma per
+    robots.txt sono diverse: il divieto deve valere per tutte e due.
+    """
+    out = []
+    for t in (testo, testo.lower()):
+        rp = RobotFileParser()
+        rp.parse(t.splitlines())
+        out.append(rp)
+    return out
+
+
+def permesso(rp_normale, rp_minuscolo, ua, url):
+    return (all(rp_normale.can_fetch(a, u) for a in (ua, "*") for u in (url, url.lower()))
+            and all(rp_minuscolo.can_fetch(a, url.lower()) for a in (ua.lower(), "*")))
 
 
 def halley_ambiguo(testo):
