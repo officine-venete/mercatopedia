@@ -41,7 +41,7 @@ def riconosci(url):
     u = url.lower()
     if "/servizionline/albopretorio/" in u:
         return "serviziononline"
-    if "trasparenza-valutazione-merito.it" in u or "-online.altovicentino.it" in u:
+    if "trasparenza-valutazione-merito.it" in u or "-online.altovicentino.it" in u or u.endswith("/web/trasparenza/albo-pretorio"):
         return "maggioli"
     if "mc_p_ricerca.php" in u:
         return "halley"
@@ -163,8 +163,38 @@ def _trova_igrid(s, url):
     return None
 
 
+def _sezioni(s, url):
+    """Albo diviso in sezioni ("Albo Pretorio - Determinazioni"...: Verona città)."""
+    r = s.get(url)
+    out = []
+    for el in BeautifulSoup(r.text, "html.parser").select("[data-mainurl*='/papca/igrid/']") if r is not None else []:
+        nome = (el.get("data-resource") or "").strip().lower()
+        pid = el.get("data-parentid")
+        if nome.startswith("albo pretorio - ") and "matrimoni" not in nome and pid and pid != "null":
+            u = urljoin(r.url, f"{el['data-mainurl'].rstrip('/')}/{pid}")
+            if u not in out:
+                out.append(u)
+    return out
+
+
 def leggi_maggioli(s, url, pagine=None):
     r = _trova_igrid(s, url)
+    if r is not None:
+        return _leggi_griglia(s, r, pagine)
+    atti = {}
+    for u in _sezioni(s, url):
+        for a in _leggi_griglia(s, s.get(u), pagine):
+            atti.setdefault(a["id"], a)
+    return list(atti.values())
+
+
+def _sicuro(pagina, href):
+    """Come urljoin, ma resta su https: Villafranca scrive http:// e lì non risponde."""
+    u = urljoin(pagina, href)
+    return re.sub(r"^http://", "https://", u) if pagina.startswith("https://") else u
+
+
+def _leggi_griglia(s, r, pagine):
     atti = []
     for n in range(1, MAX_PAGINE + 1):
         if r is None:
@@ -180,7 +210,7 @@ def leggi_maggioli(s, url, pagine=None):
                 "tipo": _testo(tr.select_one("td.categoria")),
                 "data": per[0] if per else "",
                 "fine": per[1] if len(per) > 1 else "",
-                "link": urljoin(r.url, link["href"]) if link else r.url,
+                "link": _sicuro(r.url, link["href"]) if link else r.url,
             })
         if _basta(atti[prima:], {a["id"] for a in atti[:prima]}, pagine, n):
             break
@@ -188,7 +218,7 @@ def leggi_maggioli(s, url, pagine=None):
                        if _testo(a) == "Avanti" and "paginationAction=NEXT" in a["href"]), None)
         if not avanti:
             break
-        r = s.get(urljoin(r.url, avanti["href"]))
+        r = s.get(_sicuro(r.url, avanti["href"]))
     return atti
 
 

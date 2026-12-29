@@ -249,18 +249,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--verifica", action="store_true")
     ap.add_argument("--comune")
+    ap.add_argument("--provincia", help="con --verifica aggiorna solo i siti di questa provincia")
     ap.add_argument("--prova", action="store_true")
     args = ap.parse_args()
 
     ammessi = comuni_senza_albo()
     if args.comune:
         ammessi = [r for r in ammessi if r["comune"].lower() == args.comune.lower()]
+    if args.provincia:
+        ammessi = [r for r in ammessi if r["provincia"].lower() == args.provincia.lower()]
     if args.verifica:
         with ThreadPoolExecutor(INSIEME) as p:
             righe = list(p.map(verifica_sito, ammessi))
         if args.comune:
             print(righe)
             return 0
+        if args.provincia:   # le altre province restano com'erano
+            righe = [r for r in csv.DictReader(open(SITI, encoding="utf-8"))
+                     if r["provincia"].lower() != args.provincia.lower()] + righe
         with open(SITI, "w", encoding="utf-8", newline="") as f:
             w = csv.DictWriter(f, CAMPI)
             w.writeheader()

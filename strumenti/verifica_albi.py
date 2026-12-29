@@ -89,7 +89,11 @@ def slug(nome):
 def candidati_sito(nome, sig):
     s = slug(nome)
     sig = sig.lower()
-    return [f"https://www.comune.{s}.{sig}.it", f"https://comune.{s}.{sig}.it",
+    ufficiali = Path("dati/siti_comuni.csv")   # dall'Indice delle pubbliche amministrazioni
+    noti = []
+    if ufficiali.exists():
+        noti = ["https://" + r["sito"] for r in csv.DictReader(open(ufficiali, encoding="utf-8")) if slug(r["comune"]) == s]
+    return noti + [f"https://www.comune.{s}.{sig}.it", f"https://comune.{s}.{sig}.it",
             f"https://www.comune{s}.it", f"https://www.comune.{s}.it"]
 
 
