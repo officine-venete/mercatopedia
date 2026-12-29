@@ -1,0 +1,27 @@
+{
+ "page": {
+  "entitiesCount": 1,
+  "entities": [
+   {
+    "name": "Avviso pubblico di manifestazione di interesse per l'assegnazione di posteggi fissi presso il mercato settimanale di Cartura (Via Roma) e presso il nuovo mercato di Cagnola (Piazzale Distillerie)",
+    "slug": "avviso-pubblico-di-manifestazione-di-interesse-per-lassegnazione-di-posteggi-fissi-presso-il-mercato-settimanale-di-cartura-via-roma-e-presso-il-nuovo-mercato-di-cagnola-piazzale-distillerie",
+    "firstPublishedAt": "2025-09-23T13:31:05.354Z",
+    "createdAt": "2025-09-23T13:31:05.354Z",
+    "attributes": {
+     "pnrr_news_expiration_date": null,
+     "sys_end_pub_date": null,
+     "mul_association_allegati": [
+      {
+       "dyn_str_association_allegati_uuid": "68d2a1027f181c008b8120ad",
+       "dyn_str_autobind_allegati_name": "avviso_pubblico_manifestazione_interesse_mercato.pdf"
+      },
+      {
+       "dyn_str_association_allegati_uuid": "68d2a10884a7c4008b538df5",
+       "dyn_str_autobind_allegati_name": "modulo_di_richiesta.pdf"
+      }
+     ]
+    }
+   }
+  ]
+ }
+}

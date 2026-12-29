@@ -9,6 +9,8 @@ Serve per i Comuni di cui non leggiamo l'albo. Usa la ricerca interna del sito
 (come farebbe una persona) sulle pagine pubbliche delle notizie, solo se
 robots.txt lo permette. L'albo e "Amministrazione trasparente" non si toccano.
 Chi ha detto no e i Comuni esclusi per scelta restano fuori anche da qui.
+Due tipi di sito: "standard" (ricerca interna) e "myportal", il portale della
+Regione Veneto, da cui si leggono le ultime notizie (codice ISTAT in dati/codici_comuni.csv).
 Si salvano solo titolo, date, link e allegati: niente testo, niente nomi.
 """
 import argparse
@@ -16,6 +18,7 @@ import csv
 import json
 import re
 import sys
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -31,6 +34,7 @@ SITI = RADICE / "dati/siti_notizie.csv"
 CAMPI = ["provincia", "comune", "sito", "tipo", "esito"]
 CERCA = ["posteggi", "mercato"]
 GIORNI = 60       # notizie senza scadenza: si tengono solo se recenti
+ULTIME = 60       # notizie da leggere sui siti myportal
 INSIEME = 4       # siti letti nello stesso momento (mai due richieste insieme allo stesso sito)
 RIFIUTO = re.compile(r"negat|esclus|non ricontattare", re.I)
 MESI = {m: i for i, m in enumerate(
@@ -51,6 +55,16 @@ def data(testo):
         return datetime(int(m.group(3)), mese, int(m.group(1)))
     except ValueError:
         return None
+
+
+def codice(comune):
+    """Codice catastale del Comune: i siti myportal lo usano nei loro indirizzi."""
+    def k(t):
+        return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower())
+    for r in csv.DictReader(open(RADICE / "dati/codici_comuni.csv", encoding="utf-8")):
+        if k(r["comune"]) == k(comune):
+            return r["codice"]
+    return ""
 
 
 def comuni_senza_albo():
@@ -131,6 +145,42 @@ def cerca(s, sito, parola):
     return None if r is None else leggi_risultati(r.text, sito)
 
 
+def giorno(iso):
+    """'2026-10-27T13:31:05.354Z' -> datetime del giorno, altrimenti None."""
+    return datetime.fromisoformat(iso[:10]) if iso else None
+
+
+def leggi_myportal(dati, sito, cod):
+    """Notizie di un sito myportal, già con date e allegati."""
+    out = []
+    for x in dati["page"]["entities"]:
+        a = x["attributes"]
+        allegati = [{"nome": f["dyn_str_autobind_allegati_name"],
+                     "url": f"{sito}/myportal/C_{cod}/api/content/download?id={f['dyn_str_association_allegati_uuid']}"}
+                    for f in a.get("mul_association_allegati") or []
+                    if (f.get("dyn_str_autobind_allegati_name") or "").lower().endswith(".pdf")
+                    and f.get("dyn_str_association_allegati_uuid")]
+        allegati.sort(key=lambda f: not re.search(r"band|avvis", f["nome"], re.I))
+        out.append({"titolo": re.sub(r"\s+", " ", x["name"]).strip(), "link": f"{sito}/home/dettaglio/contenuto/{x['slug']}",
+                    "scaduta": None, "notizia": {
+                        "data": giorno(x.get("firstPublishedAt") or x.get("createdAt")),
+                        "scadenza": giorno(a.get("pnrr_news_expiration_date") or a.get("sys_end_pub_date")),
+                        "allegati": allegati}})
+    return out
+
+
+def ultime_myportal(s, sito, comune):
+    cod = codice(comune)
+    if not cod:
+        return None
+    r = s.get(f"{sito}/myportal/C_{cod}/api/content?type=pnrr_news&pageIndex=1&onlyNotHidden=true"
+              f"&includeSubFolders=true&sortBy=lastUpdated&desc=true&pageSize={ULTIME}&excludedPnrrTaxonomiesFilter=true")
+    try:
+        return None if r is None else leggi_myportal(r.json(), sito, cod)
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
 def verifica_sito(r):
     sito, tipo, esito = indirizzo(r), "", ""
     if not sito:
@@ -148,13 +198,22 @@ def verifica_sito(r):
             else:
                 tipo = "myportal" if "myportal" in pagina.text.lower() else "altro"
                 esito = "tipo di sito non ancora gestito"
+                if tipo == "myportal" and ultime_myportal(s, sito, r["comune"]):
+                    esito = "ok"
     return {"provincia": r["provincia"], "comune": r["comune"], "sito": sito, "tipo": tipo, "esito": esito}
 
 
 def leggi_sito(r, gia, prova):
     """(voci nuove, id da ricordare, errore)."""
     s, voci, errore = Sessione(), {}, ""
-    for parola in CERCA:
+    if r["tipo"] == "myportal":
+        trovate = ultime_myportal(s, r["sito"], r["comune"])
+        if trovate is None:
+            errore = "notizie non lette"
+        for v in trovate or []:
+            if PAROLE.search(v["titolo"]) and not ESCLUDI.search(v["titolo"]):
+                voci[v["link"]] = v
+    for parola in CERCA if r["tipo"] == "standard" else []:
         trovate = cerca(s, r["sito"], parola)
         if trovate is None:
             errore = "ricerca non riuscita"
@@ -167,10 +226,12 @@ def leggi_sito(r, gia, prova):
             continue
         if v["scaduta"] and v["scaduta"] < oggi and not prova:
             continue   # il sito stesso la segna scaduta: si salta senza aprirla
-        pagina = s.get(v["link"])
-        if pagina is None:
-            continue
-        n = leggi_notizia(pagina.text, v["link"])
+        n = v.get("notizia")
+        if not n:
+            pagina = s.get(v["link"])
+            if pagina is None:
+                continue
+            n = leggi_notizia(pagina.text, v["link"])
         ricorda.append(ident)
         aperta = n["scadenza"] >= oggi if n["scadenza"] else bool(n["data"] and n["data"] >= oggi - timedelta(days=GIORNI))
         if not aperta and not prova:

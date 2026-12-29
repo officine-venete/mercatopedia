@@ -1,4 +1,5 @@
 """Prova la lettura delle notizie dei siti comunali su pagine salvate, senza internet."""
+import json
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -19,6 +20,14 @@ def test_notizia():
     d = n.leggi_notizia((D / "notizie_avviso.html").read_text(encoding="utf-8"), SITO)
     assert d["data"] == datetime(2024, 7, 11) and d["scadenza"] == datetime(2024, 8, 31)
     assert "bando" in d["allegati"][0]["url"] and len(d["allegati"]) == 3
+
+def test_myportal():
+    dati = json.loads((D / "notizie_myportal.json").read_text(encoding="utf-8"))
+    v = n.leggi_myportal(dati, "https://www.comune.cartura.pd.it", n.codice("Cartura"))[0]
+    assert v["link"].startswith("https://www.comune.cartura.pd.it/home/dettaglio/contenuto/avviso-pubblico")
+    assert v["notizia"]["data"] == datetime(2025, 9, 23) and v["notizia"]["scadenza"] is None
+    assert "/C_B848/" in v["notizia"]["allegati"][0]["url"] and v["notizia"]["allegati"][0]["nome"].startswith("avviso")
+    assert n.codice("Zane'") and n.codice("Portobuffole'") and not n.codice("Inventato")
 
 def test_filtro():
     f = lambda t, u="/novita/x/": n.utile({"titolo": t, "link": SITO + u})
@@ -46,7 +55,7 @@ class Finta:
 
 def test_solo_aperte_e_niente_doppioni():
     n.Sessione = Finta
-    r = {"provincia": "Padova", "comune": "Brugine", "sito": SITO}
+    r = {"provincia": "Padova", "comune": "Brugine", "sito": SITO, "tipo": "standard"}
     nuove, ricorda, errore = n.leggi_sito(r, set(), False)
     assert [x["oggetto"] for x in nuove] == ["Bando posteggi aperta"] and not errore
     assert len(ricorda) == 2 and n.leggi_sito(r, set(ricorda), False)[0] == []

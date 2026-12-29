@@ -1,0 +1,561 @@
+provincia,comune,codice
+VR,Affi,A061
+VR,Albaredo d'Adige,A137
+VR,Angiari,A292
+VR,Arcole,A374
+VR,Badia Calavena,A540
+VR,Bardolino,A650
+VR,Belfiore,A737
+VR,Bevilacqua,A837
+VR,Bonavigo,A964
+VR,Boschi Sant'Anna,B070
+VR,Bosco Chiesanuova,B073
+VR,Bovolone,B107
+VR,Brentino Belluno,B152
+VR,Brenzone sul Garda,B154
+VR,Bussolengo,B296
+VR,Buttapietra,B304
+VR,Caldiero,B402
+VR,Caprino Veronese,B709
+VR,Casaleone,B886
+VR,Castagnaro,C041
+VR,Castel d'Azzano,C078
+VR,Castelnuovo del Garda,C225
+VR,Cavaion Veronese,C370
+VR,Cazzano di Tramigna,C412
+VR,Cerea,C498
+VR,Cerro Veronese,C538
+VR,Cologna Veneta,C890
+VR,Colognola ai Colli,C897
+VR,Concamarise,C943
+VR,Costermano sul Garda,D118
+VR,Dolcè,D317
+VR,Erbè,D419
+VR,Erbezzo,D420
+VR,Ferrara di Monte Baldo,D549
+VR,Fumane,D818
+VR,Garda,D915
+VR,Gazzo Veronese,D957
+VR,Grezzana,E171
+VR,Illasi,E284
+VR,Isola della Scala,E349
+VR,Isola Rizza,E358
+VR,Lavagno,E489
+VR,Lazise,E502
+VR,Legnago,E512
+VR,Malcesine,E848
+VR,Marano di Valpolicella,E911
+VR,Mezzane di Sotto,F172
+VR,Minerbe,F218
+VR,Montecchia di Crosara,F461
+VR,Monteforte d'Alpone,F508
+VR,Mozzecane,F789
+VR,Negrar di Valpolicella,F861
+VR,Nogara,F918
+VR,Nogarole Rocca,F921
+VR,Oppeano,G080
+VR,Palù,G297
+VR,Pastrengo,G365
+VR,Pescantina,G481
+VR,Peschiera del Garda,G489
+VR,Povegliano Veronese,G945
+VR,Pressana,H048
+VR,Rivoli Veronese,H356
+VR,Roncà,H522
+VR,Ronco all'Adige,H540
+VR,Roverchiara,H606
+VR,Roveredo di Guà,H610
+VR,Roverè Veronese,H608
+VR,Salizzole,H714
+VR,San Bonifacio,H783
+VR,San Giovanni Ilarione,H916
+VR,San Giovanni Lupatoto,H924
+VR,Sanguinetto,H944
+VR,San Martino Buon Albergo,I003
+VR,San Mauro di Saline,H712
+VR,San Pietro di Morubio,I105
+VR,San Pietro in Cariano,I109
+VR,Sant'Ambrogio di Valpolicella,I259
+VR,Sant'Anna d'Alfaedo,I292
+VR,San Zeno di Montagna,I414
+VR,Selva di Progno,I594
+VR,Soave,I775
+VR,Sommacampagna,I821
+VR,Sona,I826
+VR,Sorgà,I850
+VR,Terrazzo,L136
+VR,Torri del Benaco,L287
+VR,Tregnago,L364
+VR,Trevenzuolo,L396
+VR,Valeggio sul Mincio,L567
+VR,Velo Veronese,L722
+VR,Verona,L781
+VR,Veronella,D193
+VR,Vestenanova,L810
+VR,Vigasio,L869
+VR,Villa Bartolomea,L912
+VR,Villafranca di Verona,L949
+VR,Zevio,M172
+VR,Zimella,M178
+VI,Agugliaro,A093
+VI,Albettone,A154
+VI,Alonte,A220
+VI,Altavilla Vicentina,A231
+VI,Altissimo,A236
+VI,Arcugnano,A377
+VI,Arsiero,A444
+VI,Arzignano,A459
+VI,Asiago,A465
+VI,Asigliano Veneto,A467
+VI,Bassano del Grappa,A703
+VI,Bolzano Vicentino,A954
+VI,Breganze,B132
+VI,Brendola,B143
+VI,Bressanvido,B161
+VI,Brogliano,B196
+VI,Caldogno,B403
+VI,Caltrano,B433
+VI,Calvene,B441
+VI,Camisano Vicentino,B485
+VI,Campiglia dei Berici,B511
+VI,Carrè,B835
+VI,Cartigliano,B844
+VI,Cassola,C037
+VI,Castegnero,C056
+VI,Castelgomberto,C119
+VI,Chiampo,C605
+VI,Chiuppano,C650
+VI,Cogollo del Cengio,C824
+VI,Cornedo Vicentino,D020
+VI,Costabissara,D107
+VI,Creazzo,D136
+VI,Crespadoro,D156
+VI,Dueville,D379
+VI,Enego,D407
+VI,Fara Vicentino,D496
+VI,Foza,D750
+VI,Gallio,D882
+VI,Gambellara,D897
+VI,Grisignano di Zocco,E184
+VI,Grumolo delle Abbadesse,E226
+VI,Isola Vicentina,E354
+VI,Laghi,E403
+VI,Lastebasse,E465
+VI,Longare,E671
+VI,Lonigo,E682
+VI,Lugo di Vicenza,E731
+VI,Malo,E864
+VI,Marano Vicentino,E912
+VI,Marostica,E970
+VI,Montebello Vicentino,F442
+VI,Montecchio Maggiore,F464
+VI,Montecchio Precalcino,F465
+VI,Monte di Malo,F486
+VI,Montegalda,F514
+VI,Montegaldella,F515
+VI,Monteviale,F662
+VI,Monticello Conte Otto,F675
+VI,Montorso Vicentino,F696
+VI,Mussolente,F829
+VI,Nanto,F838
+VI,Nogarole Vicentino,F922
+VI,Nove,F957
+VI,Noventa Vicentina,F964
+VI,Orgiano,G095
+VI,Pedemonte,G406
+VI,Pianezze,G560
+VI,Piovene Rocchette,G694
+VI,Pojana Maggiore,G776
+VI,Posina,G931
+VI,Pove del Grappa,G943
+VI,Pozzoleone,G957
+VI,Quinto Vicentino,H134
+VI,Recoaro Terme,H214
+VI,Roana,H361
+VI,Romano d'Ezzelino,H512
+VI,Rosà,H556
+VI,Rossano Veneto,H580
+VI,Rotzo,H594
+VI,Salcedo,F810
+VI,Sandrigo,H829
+VI,San Pietro Mussolino,I117
+VI,Santorso,I353
+VI,San Vito di Leguzzano,I401
+VI,Sarcedo,I425
+VI,Sarego,I430
+VI,Schiavon,I527
+VI,Schio,I531
+VI,Solagna,I783
+VI,Sossano,I867
+VI,Tezze sul Brenta,L156
+VI,Thiene,L157
+VI,Tonezza del Cimone,D717
+VI,Torrebelvicino,L248
+VI,Torri di Quartesolo,L297
+VI,Trissino,L433
+VI,Valdagno,L551
+VI,Valdastico,L554
+VI,Valli del Pasubio,L624
+VI,Velo d'Astico,L723
+VI,Vicenza,L840
+VI,Villaga,L952
+VI,Villaverla,M032
+VI,Zanè,M145
+VI,Zermeghedo,M170
+VI,Zovencedo,M194
+VI,Zugliano,M199
+VI,Val Liona,M384
+VI,Barbarano Mossano,M401
+VI,Valbrenta,M423
+VI,Colceresa,M426
+VI,Lusiana Conco,M427
+VI,Sovizzo,M436
+BL,Agordo,A083
+BL,Alleghe,A206
+BL,Arsiè,A443
+BL,Auronzo di Cadore,A501
+BL,Belluno,A757
+BL,Borca di Cadore,A982
+BL,Calalzo di Cadore,B375
+BL,Cencenighe Agordino,C458
+BL,Cesiomaggiore,C577
+BL,Chies d'Alpago,C630
+BL,Cibiana di Cadore,C672
+BL,Colle Santa Lucia,C872
+BL,Comelico Superiore,C920
+BL,Cortina d'Ampezzo,A266
+BL,Danta di Cadore,D247
+BL,Domegge di Cadore,D330
+BL,Falcade,D470
+BL,Feltre,D530
+BL,Fonzaso,D686
+BL,Canale d'Agordo,B574
+BL,Gosaldo,E113
+BL,Lamon,E429
+BL,La Valle Agordina,E490
+BL,Limana,E588
+BL,Livinallongo del Col di Lana,E622
+BL,Lorenzago di Cadore,E687
+BL,Lozzo di Cadore,E708
+BL,Ospitale di Cadore,G169
+BL,Pedavena,G404
+BL,Perarolo di Cadore,G442
+BL,Pieve di Cadore,G642
+BL,Ponte nelle Alpi,B662
+BL,Rivamonte Agordino,H327
+BL,Rocca Pietore,H379
+BL,San Gregorio nelle Alpi,H938
+BL,San Nicolò di Comelico,I063
+BL,San Pietro di Cadore,I088
+BL,Santa Giustina,I206
+BL,San Tomaso Agordino,I347
+BL,Santo Stefano di Cadore,C919
+BL,San Vito di Cadore,I392
+BL,Sedico,I563
+BL,Selva di Cadore,I592
+BL,Seren del Grappa,I626
+BL,Sospirolo,I866
+BL,Soverzene,I876
+BL,Sovramonte,I673
+BL,Taibon Agordino,L030
+BL,Tambre,L040
+BL,Vallada Agordina,L584
+BL,Valle di Cadore,L590
+BL,Vigo di Cadore,L890
+BL,Vodo Cadore,M108
+BL,Voltago Agordino,M124
+BL,Zoppè di Cadore,M189
+BL,Longarone,M342
+BL,Alpago,M375
+BL,Val di Zoldo,M374
+BL,Borgo Valbelluna,M421
+BL,Setteville,M437
+TV,Altivole,A237
+TV,Arcade,A360
+TV,Asolo,A471
+TV,Borso del Grappa,B061
+TV,Breda di Piave,B128
+TV,Caerano di San Marco,B349
+TV,Cappella Maggiore,B678
+TV,Carbonera,B744
+TV,Casale sul Sile,B879
+TV,Casier,B965
+TV,Castelcucco,C073
+TV,Castelfranco Veneto,C111
+TV,Castello di Godego,C190
+TV,Cavaso del Tomba,C384
+TV,Cessalto,C580
+TV,Chiarano,C614
+TV,Cimadolmo,C689
+TV,Cison di Valmarino,C735
+TV,Codognè,C815
+TV,Colle Umberto,C848
+TV,Conegliano,C957
+TV,Cordignano,C992
+TV,Cornuda,D030
+TV,Crocetta del Montello,C670
+TV,Farra di Soligo,D505
+TV,Follina,D654
+TV,Fontanelle,D674
+TV,Fonte,D680
+TV,Fregona,D794
+TV,Gaiarine,D854
+TV,Giavera del Montello,E021
+TV,Godega di Sant'Urbano,E071
+TV,Gorgo al Monticano,E092
+TV,Istrana,E373
+TV,Loria,E692
+TV,Mansuè,E893
+TV,Mareno di Piave,E940
+TV,Maser,F009
+TV,Maserada sul Piave,F012
+TV,Meduna di Livenza,F088
+TV,Miane,F190
+TV,Mogliano Veneto,F269
+TV,Monastier di Treviso,F332
+TV,Monfumo,F360
+TV,Montebelluna,F443
+TV,Morgano,F725
+TV,Moriago della Battaglia,F729
+TV,Motta di Livenza,F770
+TV,Nervesa della Battaglia,F872
+TV,Oderzo,F999
+TV,Ormelle,G115
+TV,Orsago,G123
+TV,Paese,G229
+TV,Pederobba,G408
+TV,Pieve di Soligo,G645
+TV,Ponte di Piave,G846
+TV,Ponzano Veneto,G875
+TV,Portobuffolè,G909
+TV,Possagno,G933
+TV,Povegliano,G944
+TV,Preganziol,H022
+TV,Quinto di Treviso,H131
+TV,Refrontolo,H220
+TV,Resana,H238
+TV,Revine Lago,H253
+TV,Riese Pio X,H280
+TV,Roncade,H523
+TV,Salgareda,H706
+TV,San Biagio di Callalta,H781
+TV,San Fior,H843
+TV,San Pietro di Feletto,I103
+TV,San Polo di Piave,I124
+TV,Santa Lucia di Piave,I221
+TV,San Vendemiano,I382
+TV,San Zenone degli Ezzelini,I417
+TV,Sarmede,I435
+TV,Segusino,I578
+TV,Sernaglia della Battaglia,I635
+TV,Silea,F116
+TV,Spresiano,I927
+TV,Susegana,L014
+TV,Tarzo,L058
+TV,Trevignano,L402
+TV,Treviso,L407
+TV,Valdobbiadene,L565
+TV,Vazzola,L700
+TV,Vedelago,L706
+TV,Vidor,L856
+TV,Villorba,M048
+TV,Vittorio Veneto,M089
+TV,Volpago del Montello,M118
+TV,Zenson di Piave,M163
+TV,Zero Branco,M171
+TV,Pieve del Grappa,M422
+VE,Annone Veneto,A302
+VE,Campagna Lupia,B493
+VE,Campolongo Maggiore,B546
+VE,Camponogara,B554
+VE,Caorle,B642
+VE,Cavarzere,C383
+VE,Ceggia,C422
+VE,Chioggia,C638
+VE,Cinto Caomaggiore,C714
+VE,Cona,C938
+VE,Concordia Sagittaria,C950
+VE,Dolo,D325
+VE,Eraclea,D415
+VE,Fiesso d'Artico,D578
+VE,Fossalta di Piave,D740
+VE,Fossalta di Portogruaro,D741
+VE,Fossò,D748
+VE,Gruaro,E215
+VE,Jesolo,C388
+VE,Marcon,E936
+VE,Martellago,E980
+VE,Meolo,F130
+VE,Mira,F229
+VE,Mirano,F241
+VE,Musile di Piave,F826
+VE,Noale,F904
+VE,Noventa di Piave,F963
+VE,Pianiga,G565
+VE,Portogruaro,G914
+VE,Pramaggiore,G981
+VE,Quarto d'Altino,H117
+VE,Salzano,H735
+VE,San Donà di Piave,H823
+VE,San Michele al Tagliamento,I040
+VE,Santa Maria di Sala,I242
+VE,San Stino di Livenza,I373
+VE,Scorzè,I551
+VE,Spinea,I908
+VE,Stra,I965
+VE,Teglio Veneto,L085
+VE,Torre di Mosto,L267
+VE,Venezia,L736
+VE,Vigonovo,L899
+VE,Cavallino-Treporti,M308
+PD,Abano Terme,A001
+PD,Agna,A075
+PD,Albignasego,A161
+PD,Anguillara Veneta,A296
+PD,Arquà Petrarca,A434
+PD,Arre,A438
+PD,Arzergrande,A458
+PD,Bagnoli di Sopra,A568
+PD,Baone,A613
+PD,Barbona,A637
+PD,Battaglia Terme,A714
+PD,Boara Pisani,A906
+PD,Borgoricco,B031
+PD,Bovolenta,B106
+PD,Brugine,B213
+PD,Cadoneghe,B345
+PD,Campodarsego,B524
+PD,Campodoro,B531
+PD,Camposampiero,B563
+PD,Campo San Martino,B564
+PD,Candiana,B589
+PD,Carmignano di Brenta,B795
+PD,Cartura,B848
+PD,Casale di Scodosia,B877
+PD,Casalserugo,B912
+PD,Castelbaldo,C057
+PD,Cervarese Santa Croce,C544
+PD,Cinto Euganeo,C713
+PD,Cittadella,C743
+PD,Codevigo,C812
+PD,Conselve,C964
+PD,Correzzola,D040
+PD,Curtarolo,D226
+PD,Este,D442
+PD,Fontaniva,D679
+PD,Galliera Veneta,D879
+PD,Galzignano Terme,D889
+PD,Gazzo,D956
+PD,Grantorto,E145
+PD,Granze,E146
+PD,Legnaro,E515
+PD,Limena,E592
+PD,Loreggia,E684
+PD,Lozzo Atestino,E709
+PD,Maserà di Padova,F011
+PD,Masi,F013
+PD,Massanzago,F033
+PD,Megliadino San Vitale,F092
+PD,Merlara,F148
+PD,Mestrino,F161
+PD,Monselice,F382
+PD,Montagnana,F394
+PD,Montegrotto Terme,F529
+PD,Noventa Padovana,F962
+PD,Ospedaletto Euganeo,G167
+PD,Padova,G224
+PD,Pernumia,G461
+PD,Piacenza d'Adige,G534
+PD,Piazzola sul Brenta,G587
+PD,Piombino Dese,G688
+PD,Piove di Sacco,G693
+PD,Polverara,G802
+PD,Ponso,G823
+PD,Pontelongo,G850
+PD,Ponte San Nicolò,G855
+PD,Pozzonovo,G963
+PD,Rovolon,H622
+PD,Rubano,H625
+PD,Saccolongo,H655
+PD,San Giorgio delle Pertiche,H893
+PD,San Giorgio in Bosco,H897
+PD,San Martino di Lupari,I008
+PD,San Pietro in Gu,I107
+PD,San Pietro Viminario,I120
+PD,Santa Giustina in Colle,I207
+PD,Sant'Angelo di Piove di Sacco,I275
+PD,Sant'Elena,I319
+PD,Sant'Urbano,I375
+PD,Saonara,I418
+PD,Selvazzano Dentro,I595
+PD,Solesino,I799
+PD,Stanghella,I938
+PD,Teolo,L100
+PD,Terrassa Padovana,L132
+PD,Tombolo,L199
+PD,Torreglia,L270
+PD,Trebaseleghe,L349
+PD,Tribano,L414
+PD,Urbana,L497
+PD,Veggiano,L710
+PD,Vescovana,L805
+PD,Vigodarzere,L892
+PD,Vigonza,L900
+PD,Villa del Conte,L934
+PD,Villa Estense,L937
+PD,Villafranca Padovana,L947
+PD,Villanova di Camposampiero,L979
+PD,Vo',M103
+PD,Due Carrare,M300
+PD,Borgo Veneto,M402
+PD,Santa Caterina d'Este,M438
+RO,Adria,A059
+RO,Ariano nel Polesine,A400
+RO,Arquà Polesine,A435
+RO,Badia Polesine,A539
+RO,Bagnolo di Po,A574
+RO,Bergantino,A795
+RO,Bosaro,B069
+RO,Calto,B432
+RO,Canaro,B578
+RO,Canda,B582
+RO,Castelguglielmo,C122
+RO,Castelmassa,C207
+RO,Castelnovo Bariano,C215
+RO,Ceneselli,C461
+RO,Ceregnano,C500
+RO,Corbola,C987
+RO,Costa di Rovigo,D105
+RO,Crespino,D161
+RO,Ficarolo,D568
+RO,Fiesso Umbertiano,D577
+RO,Frassinelle Polesine,D776
+RO,Fratta Polesine,D788
+RO,Gaiba,D855
+RO,Gavello,D942
+RO,Giacciano con Baruchella,E008
+RO,Guarda Veneta,E240
+RO,Lendinara,E522
+RO,Loreo,E689
+RO,Lusia,E761
+RO,Melara,F095
+RO,Occhiobello,F994
+RO,Papozze,G323
+RO,Pettorazza Grimani,G525
+RO,Pincara,G673
+RO,Polesella,G782
+RO,Pontecchio Polesine,G836
+RO,Porto Tolle,G923
+RO,Rosolina,H573
+RO,Rovigo,H620
+RO,Salara,H689
+RO,San Bellino,H768
+RO,San Martino di Venezze,H996
+RO,Stienta,I953
+RO,Taglio di Po,L026
+RO,Trecenta,L359
+RO,Villadose,L939
+RO,Villamarzana,L967
+RO,Villanova del Ghebbo,L985
+RO,Villanova Marchesana,L988
+RO,Porto Viro,G926
