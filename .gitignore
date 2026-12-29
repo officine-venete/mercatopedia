@@ -3,3 +3,6 @@ __pycache__/
 .env
 .venv/
 tmp/
+# restano solo sul PC: atti trovati e registri dei giri
+dati/bandi/
+registri/
