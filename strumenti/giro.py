@@ -4,8 +4,9 @@ Fa in fila, senza bisogno di nessuno:
   1. aspetta che internet sia pronto (il PC può essersi appena svegliato);
   2. controlla se qualche robots.txt "ambiguo" di Halley è stato corretto;
   3. legge gli albi consentiti (lettore/lettore.py);
-  4. fa smistare gli atti nuovi a Gemini (lettore/classifica.py);
-  5. scrive un riepilogo in registri/ULTIMO_GIRO.txt.
+  4. cerca gli avvisi sui posteggi nel Bollettino della Regione (lettore/bur.py);
+  5. fa smistare gli atti nuovi a Gemini (lettore/classifica.py);
+  6. scrive un riepilogo in registri/ULTIMO_GIRO.txt.
 Il dettaglio di ogni giro resta in registri/giro_AAAA-MM-GG_HHMM.txt.
 Mentre lavora impedisce al PC di riaddormentarsi.
 
@@ -30,7 +31,8 @@ REGISTRI = RADICE / "registri"
 CANDIDATI = RADICE / "dati/bandi/candidati.json"
 SENZA_FINESTRA = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 # (categoria, titolo nel riepilogo), dalla più importante
-GRUPPI = [("bando", "BANDI"), ("ricognizione", "RICOGNIZIONI (possono anticipare un bando)"),
+GRUPPI = [("bando", "BANDI"), ("annuncio", "DAL BOLLETTINO DELLA REGIONE (il bando va cercato all'albo del Comune)"),
+          ("ricognizione", "RICOGNIZIONI (possono anticipare un bando)"),
           ("avviso", "AVVISI SUI MERCATI")]
 
 
@@ -110,7 +112,7 @@ def riepilogo(prima, problemi, aperti, nome_log):
     conta = Counter(c["categoria"] for c in nuovi)
     r = [f"MERCATOPEDIA - giro del {datetime.now():%d/%m/%Y, finito alle %H:%M}", ""]
     r.append("ESITO: " + ("tutto bene" if not problemi else "CI SONO PROBLEMI - " + "; ".join(problemi)))
-    r.append(f"Atti nuovi: {len(nuovi)} (bandi {conta['bando']}, ricognizioni {conta['ricognizione']}, "
+    r.append(f"Atti nuovi: {len(nuovi)} (bandi {conta['bando']}, annunci BUR {conta['annuncio']}, ricognizioni {conta['ricognizione']}, "
              f"avvisi {conta['avviso']}, altri atti {conta['altro_commercio']}, scartati {conta['scarta']})")
     if attesa:
         r.append(f"Atti ancora da smistare, ci riprova al prossimo giro: {attesa}")
@@ -128,6 +130,11 @@ def riepilogo(prima, problemi, aperti, nome_log):
             if d:
                 r.append(f"    {d['riassunto']}")
                 r.append(f"    Scadenza: {d.get('scadenza_domande') or 'non trovata, guarda il bando'}")
+            if cat == "annuncio":
+                if c.get("testo"):
+                    r.append(f"    {c['testo']}")
+                if c.get("albo"):
+                    r.append(f"    Albo del Comune: {c['albo']}")
             r.append(f"    {c.get('link') or c['albo']}")
     r += ["", f"Dettaglio completo: registri\\{nome_log}"]
     return "\n".join(r) + "\n"
@@ -158,6 +165,9 @@ def main():
                 esito = esegui("LETTURA DEGLI ALBI", ["lettore/lettore.py", *filtro], log, env, 60)
                 if esito != 0:
                     problemi.append(f"lettura degli albi interrotta ({esito})")
+                esito = esegui("BOLLETTINO DELLA REGIONE", ["lettore/bur.py"], log, env, 10)
+                if esito != 0:
+                    problemi.append(f"ricerca nel BUR non riuscita ({esito})")
                 esito = esegui("SMISTAMENTO CON GEMINI", ["lettore/classifica.py"], log, env, 90)
                 if esito != 0:
                     problemi.append(f"smistamento interrotto ({esito})")

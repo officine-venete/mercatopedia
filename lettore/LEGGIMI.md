@@ -27,6 +27,13 @@ python lettore/lettore.py --comune Follina --tutti  # prova su un Comune
 Risultati in `dati/bandi/candidati.json` (atti da analizzare) e
 `dati/bandi/visti.json` (atti già visti, per non ripeterli).
 
+## Bollettino della Regione (`bur.py`)
+Cerca nel BUR del Veneto gli avvisi dei Comuni sui posteggi degli ultimi 200 giorni e li mette
+nel gruppo **annuncio**. L'avviso dice quando esce il bando, che poi va cercato all'albo del Comune:
+serve soprattutto per i Comuni di cui non possiamo leggere l'albo.
+`python lettore/bur.py --prova 700` mostra quelli degli ultimi 700 giorni senza salvare niente.
+Si pubblicano solo i dati essenziali, con parole nostre, la fonte e il link.
+
 ## Prove
 `python lettore/test/test_parser.py` prova i lettori su pagine salvate, senza internet.
 
