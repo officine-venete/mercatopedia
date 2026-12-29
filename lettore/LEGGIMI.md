@@ -34,6 +34,14 @@ serve soprattutto per i Comuni di cui non possiamo leggere l'albo.
 `python lettore/bur.py --prova 700` mostra quelli degli ultimi 700 giorni senza salvare niente.
 Si pubblicano solo i dati essenziali, con parole nostre, la fonte e il link.
 
+## Notizie dei siti comunali (`notizie.py`)
+Per i Comuni di cui non leggiamo l'albo cerca "posteggi" e "mercato" nella ricerca interna del sito,
+solo se robots.txt lo permette. Non tocca l'albo né Amministrazione trasparente. Restano fuori i Comuni
+che hanno detto no (nella colonna `stato`: negata, escluso, non ricontattare).
+Tiene solo gli avvisi non scaduti o, se la scadenza manca, degli ultimi 60 giorni.
+`python lettore/notizie.py --verifica` aggiorna l'elenco dei siti utilizzabili (`dati/siti_notizie.csv`):
+va rilanciato quando si aggiungono province.
+
 ## Prove
 `python lettore/test/test_parser.py` prova i lettori su pagine salvate, senza internet.
 

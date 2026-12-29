@@ -5,8 +5,9 @@ Fa in fila, senza bisogno di nessuno:
   2. controlla se qualche robots.txt "ambiguo" di Halley è stato corretto;
   3. legge gli albi consentiti (lettore/lettore.py);
   4. cerca gli avvisi sui posteggi nel Bollettino della Regione (lettore/bur.py);
-  5. fa smistare gli atti nuovi a Gemini (lettore/classifica.py);
-  6. scrive un riepilogo in registri/ULTIMO_GIRO.txt.
+  5. cerca gli avvisi nelle notizie dei Comuni di cui non leggiamo l'albo (lettore/notizie.py);
+  6. fa smistare gli atti nuovi a Gemini (lettore/classifica.py);
+  7. scrive un riepilogo in registri/ULTIMO_GIRO.txt.
 Il dettaglio di ogni giro resta in registri/giro_AAAA-MM-GG_HHMM.txt.
 Mentre lavora impedisce al PC di riaddormentarsi.
 
@@ -126,6 +127,8 @@ def riepilogo(prima, problemi, aperti, nome_log):
         r += ["", titolo]
         for c in gruppo:
             r.append(f"  - {c['comune']} ({c['provincia']}), {c.get('data', '')}: {c['oggetto'][:200]}")
+            if c.get("fonte") == "sito del Comune":
+                r.append("    Dalle notizie del sito" + (f", valida fino al {c['scadenza_notizia']}" if c.get("scadenza_notizia") else ""))
             d = c.get("dettagli")
             if d:
                 r.append(f"    {d['riassunto']}")
@@ -168,6 +171,9 @@ def main():
                 esito = esegui("BOLLETTINO DELLA REGIONE", ["lettore/bur.py"], log, env, 10)
                 if esito != 0:
                     problemi.append(f"ricerca nel BUR non riuscita ({esito})")
+                esito = esegui("NOTIZIE DEI SITI COMUNALI", ["lettore/notizie.py", *filtro], log, env, 60)
+                if esito != 0:
+                    problemi.append(f"lettura delle notizie non riuscita ({esito})")
                 esito = esegui("SMISTAMENTO CON GEMINI", ["lettore/classifica.py"], log, env, 90)
                 if esito != 0:
                     problemi.append(f"smistamento interrotto ({esito})")
